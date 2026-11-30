@@ -20,6 +20,7 @@ from .logevent import (
     audit_automation_update,
 )
 from .mixins import ModelOwnerMixin
+from .typing import Actor, ExternalActor
 
 __all__ = [
     # Admin
@@ -49,4 +50,7 @@ __all__ = [
     "audit_automation_update",
     # Model
     "ModelOwnerMixin",
+    # Types
+    "Actor",
+    "ExternalActor",
 ]
