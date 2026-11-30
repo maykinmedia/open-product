@@ -27,10 +27,10 @@ __all__ = [
 _MT_co = TypeVar("_MT_co", bound=Model, covariant=True)  # taken from DRF stubs
 
 
-def extract_audit_parameters(request: Request) -> tuple[int, str, str]:
+def extract_audit_parameters(request: Request) -> tuple[User, str]:
     user = request.user
     assert isinstance(user, User)
-    return user.pk, user.username, ""
+    return user, ""
 
 
 class AuditTrailCreateMixin:
@@ -48,14 +48,11 @@ class AuditTrailCreateMixin:
         instance = serializer.instance
         assert instance is not None
 
-        user_id, user_repr, remarks = extract_audit_parameters(self.request)
+        user, remarks = extract_audit_parameters(self.request)
 
-        # XXX: there *could* be a django user making this request, and that information
-        # is currently ignored
         audit_api_create(
             content_object=instance,
-            user_id=user_id,
-            user_display=user_repr,
+            actor=user,
             object_data=serialize_instance(instance),
             remarks=remarks,
         )
@@ -78,11 +75,10 @@ class AuditTrailRetrieveMixin(Generic[_MT_co]):
     def retrieve(self, request: Request, *args, **kwargs):
         response = super().retrieve(request, *args, **kwargs)  # pyright: ignore
 
-        user_id, user_repr, remarks = extract_audit_parameters(request)
+        user, remarks = extract_audit_parameters(request)
         audit_api_read(
             content_object=self.get_object(),
-            user_id=user_id,
-            user_display=user_repr,
+            actor=user,
             remarks=remarks,
         )
 
@@ -104,11 +100,10 @@ class AuditTrailUpdateMixin:
         instance = serializer.instance
         assert instance is not None
 
-        user_id, user_repr, remarks = extract_audit_parameters(self.request)
+        user, remarks = extract_audit_parameters(self.request)
         audit_api_update(
             content_object=instance,
-            user_id=user_id,
-            user_display=user_repr,
+            actor=user,
             object_data=serialize_instance(instance),
             remarks=remarks,
         )
@@ -122,15 +117,14 @@ class AuditTrailDestroyMixin:
     request: Request
 
     def perform_destroy(self, instance: Model):
-        user_id, user_repr, remarks = extract_audit_parameters(self.request)
+        user, remarks = extract_audit_parameters(self.request)
 
         # take a snapshot of the data before it's deleted by the super() method, that
         # way we can investigate if unintended deletes happen and start a manual
         # recovery procedure.
         audit_api_delete(
             content_object=instance,
-            user_id=user_id,
-            user_display=user_repr,
+            actor=user,
             object_data=serialize_instance(instance),
             remarks=remarks,
         )
