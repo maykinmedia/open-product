@@ -41,7 +41,7 @@ info:
 
     * `producttype.uuid`: uuid van het producttype
     * `producttype.uniformeProductNaam`: Uniforme product naam gedefinieerd door de overheid.
-    * `producttype.code`: code van het producttype.
+    * `producttype.code`: Unieke code van het producttype.
 
     **Resources en acties**
     - `product`: create, update, destroy
@@ -266,7 +266,7 @@ paths:
         name: producttype__code
         schema:
           type: string
-        description: code van het producttype.
+        description: Unieke code van het producttype.
       - in: query
         name: producttype__code__in
         schema:
@@ -1368,7 +1368,7 @@ components:
           readOnly: true
         code:
           type: string
-          description: code van het producttype.
+          description: Unieke code van het producttype.
           pattern: ^[A-Z0-9-]+$
           maxLength: 255
         naam:
@@ -1446,7 +1446,7 @@ components:
         code:
           type: string
           minLength: 1
-          description: code van het producttype.
+          description: Unieke code van het producttype.
           pattern: ^[A-Z0-9-]+$
           maxLength: 255
         naam:
