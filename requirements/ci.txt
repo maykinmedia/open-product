@@ -7,6 +7,11 @@ amqp==5.3.1
     #   -c requirements/base.txt
     #   -r requirements/base.txt
     #   kombu
+annotated-doc==0.0.7
+    # via
+    #   -c requirements/base.txt
+    #   -r requirements/base.txt
+    #   typer
 annotated-types==0.7.0
     # via
     #   -c requirements/base.txt
@@ -156,6 +161,7 @@ django==5.2.19
     #   django-csp
     #   django-filter
     #   django-formtools
+    #   django-health-check
     #   django-jsonform
     #   django-log-outgoing-requests
     #   django-markup
@@ -236,6 +242,10 @@ django-formtools==2.5.1
     #   -c requirements/base.txt
     #   -r requirements/base.txt
     #   django-two-factor-auth
+django-health-check==4.8.0
+    # via
+    #   -c requirements/base.txt
+    #   -r requirements/base.txt
 django-ipware==7.0.1
     # via
     #   -c requirements/base.txt
@@ -390,6 +400,11 @@ djangorestframework-inclusions==1.2.0
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
+dnspython==2.9.2
+    # via
+    #   -c requirements/base.txt
+    #   -r requirements/base.txt
+    #   django-health-check
 docutils==0.21.2
     # via
     #   -c requirements/base.txt
@@ -746,6 +761,7 @@ pydantic==2.11.4
     #   -r requirements/base.txt
     #   django-setup-configuration
     #   pydantic-settings
+    #   typer
 pydantic-core==2.33.2
     # via
     #   -c requirements/base.txt
@@ -880,6 +896,7 @@ rich==14.0.0
     #   -c requirements/base.txt
     #   -r requirements/base.txt
     #   django-reversion-compare
+    #   typer
 roman-numerals==4.1.0
     # via sphinx
 rpds-py==2026.5.1
@@ -911,6 +928,11 @@ sentry-sdk==2.19.0
     #   -r requirements/base.txt
     #   commonground-api-common
     #   open-api-framework
+shellingham==1.5.4
+    # via
+    #   -c requirements/base.txt
+    #   -r requirements/base.txt
+    #   typer
 six==1.16.0
     # via
     #   -c requirements/base.txt
@@ -977,6 +999,10 @@ tornado==6.6
     #   -c requirements/base.txt
     #   -r requirements/base.txt
     #   flower
+typer==0.29.3
+    # via
+    #   -c requirements/base.txt
+    #   -r requirements/base.txt
 typing-extensions==4.12.2
     # via
     #   -c requirements/base.txt

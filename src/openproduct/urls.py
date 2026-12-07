@@ -30,6 +30,7 @@ admin.site.index_title = "Open Product dashboard"
 # URL routing
 
 urlpatterns = [
+    path("", include("maykin_common.health_checks.urls")),
     path(
         "admin/password_reset/",
         PasswordResetView.as_view(),

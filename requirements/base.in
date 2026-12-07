@@ -17,4 +17,4 @@ django-timeline-logger
 
 jsonschema[format-nongpl]
 
-maykin-common[axes,mfa,otel,structlog]
+maykin-common[axes,cli,health-checks,mfa,otel,structlog]

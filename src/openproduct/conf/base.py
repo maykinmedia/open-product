@@ -3,6 +3,7 @@ import os
 from django.utils.translation import gettext_lazy as _
 
 from celery.schedules import crontab
+from maykin_common.health_checks import default_health_check_apps
 
 os.environ["_USE_STRUCTLOG"] = "True"
 from maykin_common.branding import ProductDefinition
@@ -18,6 +19,7 @@ TIME_ZONE = "Europe/Amsterdam"  # note: this *may* affect the output of DRF date
 
 INSTALLED_APPS += [
     "maykin_common",
+    *default_health_check_apps,
     "capture_tag",
     # 'django.contrib.admindocs',
     # 'django.contrib.humanize',
