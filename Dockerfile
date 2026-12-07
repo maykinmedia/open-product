@@ -79,6 +79,7 @@ COPY ./bin/dump_data.sh /dump_data.sh
 COPY ./bin/load_upl.sh /load_upl.sh
 COPY ./bin/uwsgi.ini /
 RUN mkdir /app/bin /app/log /app/media /app/tmp
+COPY ./bin/check_celery_worker_liveness.py /app/bin/check_celery_worker_liveness.py
 
 VOLUME ["/app/log", "/app/media"]
 
