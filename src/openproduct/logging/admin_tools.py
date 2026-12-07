@@ -32,7 +32,7 @@ class AdminAuditLogMixin:
         assert isinstance(request.user, User)
         audit_admin_create(
             content_object=object,
-            django_user=request.user,
+            actor=request.user,
             object_data=serialize_instance(object),
         )
 
@@ -44,7 +44,7 @@ class AdminAuditLogMixin:
         assert isinstance(request.user, User)
         audit_admin_update(
             content_object=object,
-            django_user=request.user,
+            actor=request.user,
             object_data=serialize_instance(object),
         )
 
@@ -56,7 +56,7 @@ class AdminAuditLogMixin:
         assert isinstance(request.user, User)
         audit_admin_delete(
             content_object=object,
-            django_user=request.user,
+            actor=request.user,
             object_data=serialize_instance(object),
         )
 
@@ -87,7 +87,7 @@ class AdminAuditLogMixin:
             )
 
             assert isinstance(request.user, User)
-            audit_admin_read(content_object=object, django_user=request.user)
+            audit_admin_read(content_object=object, actor=request.user)
 
         return super().change_view(  # pyright: ignore[reportAttributeAccessIssue]
             request, object_id, form_url, extra_context
@@ -109,7 +109,7 @@ class AuditLogInlineformset(BaseInlineFormSet):
     """
 
     def __init__(self, *args, **kwargs):
-        self.django_user = kwargs.pop("_django_user", None)
+        self.django_user: User = kwargs.pop("_django_user")
         super().__init__(*args, **kwargs)
 
     def save_new(self, form, commit=True):
@@ -117,7 +117,7 @@ class AuditLogInlineformset(BaseInlineFormSet):
 
         audit_admin_create(
             content_object=obj,
-            django_user=self.django_user,
+            actor=self.django_user,
             object_data=serialize_instance(obj),
         )
 
@@ -126,7 +126,7 @@ class AuditLogInlineformset(BaseInlineFormSet):
     def save_existing(self, form, obj, commit=True):
         audit_admin_update(
             content_object=obj,
-            django_user=self.django_user,
+            actor=self.django_user,
             object_data=serialize_instance(obj),
         )
 
@@ -136,7 +136,7 @@ class AuditLogInlineformset(BaseInlineFormSet):
         if commit:
             audit_admin_delete(
                 content_object=obj,
-                django_user=self.django_user,
+                actor=self.django_user,
                 object_data=serialize_instance(obj),
             )
 

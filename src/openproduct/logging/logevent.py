@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import assert_never
+from typing import Unpack, assert_never
 
 from django.db import models
 
@@ -8,7 +8,15 @@ from openproduct.accounts.models import User
 
 from .constants import Events
 from .models import TimelineLogProxy
-from .typing import JSONObject, MetadataDict
+from .typing import (
+    ActingUser,
+    Actor,
+    AuditExtra,
+    ExternalActor,
+    JSONObject,
+    MetadataDict,
+    NonEmptyStr,
+)
 
 __all__ = [
     # admin
@@ -25,52 +33,31 @@ __all__ = [
 ]
 
 
+def acting_user(actor: Actor) -> ActingUser:
+    match actor:
+        case User():
+            return {
+                "identifier": actor.pk,
+                "display_name": actor.get_full_name() or actor.username,
+            }
+        case ExternalActor(identifier=identifier, display_name=display_name):
+            return {"identifier": identifier, "display_name": display_name}
+        case _:  # pragma: no cover
+            assert_never(actor)
+
+
 def _audit_event(
     *,
     content_object: models.Model,
     event: Events,
-    user_id: str | int = "",
-    user_display: str = "",
-    django_user: User | None = None,
-    **kwargs,
+    actor: Actor,
+    **extra: Unpack[AuditExtra],
 ) -> None:
-    if django_user is None and not (user_id and user_display):
-        raise ValueError(
-            "Provide either a Django user, or non-empty 'user_id' and 'user_display' "
-            "parameters."
-        )
-
-    identifier: str | int
-    display_name: str
-
-    match django_user:
-        case None:
-            identifier = user_id
-            display_name = user_display
-
-        case User():
-            identifier = user_id or django_user.pk
-            display_name = (
-                user_display or django_user.get_full_name() or django_user.username
-            )
-        case _:  # pragma: no cover
-            assert_never(django_user)
-
-    metadata: MetadataDict = {
-        "event": event,
-        "acting_user": {
-            "identifier": identifier,
-            "display_name": display_name,
-        },
-    }
-
+    metadata: MetadataDict = {"event": event, "acting_user": acting_user(actor)}
     TimelineLogProxy.objects.create(
         content_object=content_object,
-        extra_data={
-            **metadata,
-            **kwargs,
-        },
-        user=django_user,
+        extra_data={**metadata, **extra},
+        user=actor if isinstance(actor, User) else None,
     )
 
 
@@ -80,13 +67,13 @@ def _audit_event(
 def audit_admin_create(
     *,
     content_object: models.Model,
-    django_user: User,
+    actor: User,
     object_data: JSONObject,
 ) -> None:
     _audit_event(
         content_object=content_object,
         event=Events.create,
-        django_user=django_user,
+        actor=actor,
         object_data=object_data,
     )
 
@@ -94,25 +81,25 @@ def audit_admin_create(
 def audit_admin_read(
     *,
     content_object: models.Model,
-    django_user: User,
+    actor: User,
 ) -> None:
     _audit_event(
         content_object=content_object,
         event=Events.read,
-        django_user=django_user,
+        actor=actor,
     )
 
 
 def audit_admin_update(
     *,
     content_object: models.Model,
-    django_user: User,
+    actor: User,
     object_data: JSONObject,
 ) -> None:
     _audit_event(
         content_object=content_object,
         event=Events.update,
-        django_user=django_user,
+        actor=actor,
         object_data=object_data,
     )
 
@@ -120,13 +107,13 @@ def audit_admin_update(
 def audit_admin_delete(
     *,
     content_object: models.Model,
-    django_user: User,
+    actor: User,
     object_data: JSONObject,
 ) -> None:
     _audit_event(
         content_object=content_object,
         event=Events.delete,
-        django_user=django_user,
+        actor=actor,
         object_data=object_data,
     )
 
@@ -137,17 +124,14 @@ def audit_admin_delete(
 def audit_api_create(
     *,
     content_object: models.Model,
-    user_id: str | int,
-    user_display: str,
+    actor: Actor,
     object_data: JSONObject,
     remarks: str,
 ) -> None:
     _audit_event(
         content_object=content_object,
         event=Events.create,
-        user_id=user_id,
-        user_display=user_display,
-        django_user=None,
+        actor=actor,
         object_data=object_data,
         remarks=remarks,
     )
@@ -156,16 +140,13 @@ def audit_api_create(
 def audit_api_read(
     *,
     content_object: models.Model,
-    user_id: str | int,
-    user_display: str,
+    actor: Actor,
     remarks: str,
 ) -> None:
     _audit_event(
         content_object=content_object,
         event=Events.read,
-        user_id=user_id,
-        user_display=user_display,
-        django_user=None,
+        actor=actor,
         remarks=remarks,
     )
 
@@ -173,17 +154,14 @@ def audit_api_read(
 def audit_api_update(
     *,
     content_object: models.Model,
-    user_id: str | int,
-    user_display: str,
+    actor: Actor,
     object_data: JSONObject,
     remarks: str,
 ) -> None:
     _audit_event(
         content_object=content_object,
         event=Events.update,
-        user_id=user_id,
-        user_display=user_display,
-        django_user=None,
+        actor=actor,
         object_data=object_data,
         remarks=remarks,
     )
@@ -192,17 +170,14 @@ def audit_api_update(
 def audit_api_delete(
     *,
     content_object: models.Model,
-    user_id: str | int,
-    user_display: str,
+    actor: Actor,
     object_data: JSONObject,
     remarks: str,
 ) -> None:
     _audit_event(
         content_object=content_object,
         event=Events.delete,
-        user_id=user_id,
-        user_display=user_display,
-        django_user=None,
+        actor=actor,
         object_data=object_data,
         remarks=remarks,
     )
@@ -211,18 +186,20 @@ def audit_api_delete(
 def audit_api_download(
     *,
     content_object: models.Model,
-    user_id: str,
-    user_display: str,
+    actor: Actor,
     remarks: str,
 ) -> None:
     _audit_event(
         content_object=content_object,
         event=Events.download,
-        user_id=user_id,
-        user_display=user_display,
-        django_user=None,
+        actor=actor,
         remarks=remarks,
     )
+
+
+AUTOMATION_ACTOR = ExternalActor(
+    identifier=NonEmptyStr("-"), display_name=NonEmptyStr("Automation")
+)
 
 
 def audit_automation_update(
@@ -232,8 +209,6 @@ def audit_automation_update(
     _audit_event(
         content_object=content_object,
         event=Events.update,
-        user_id="-",
-        user_display="Automation",
-        django_user=None,
+        actor=AUTOMATION_ACTOR,
         remarks=remarks,
     )
