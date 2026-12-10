@@ -235,6 +235,11 @@ class ProductTypeFilterSet(FilterSet):
         help_text=_("Lijst van UUID's van facetwaarden waarop gefilterd kan worden."),
     )
 
+    ordering = django_filters.OrderingFilter(
+        fields=("code", "id"),
+        help_text=_("standaard wordt er gesorteerd op -id"),
+    )
+
     class Meta:
         model = ProductType
         fields = {

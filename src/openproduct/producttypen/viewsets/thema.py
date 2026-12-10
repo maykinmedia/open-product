@@ -3,6 +3,7 @@ from django.db.models import Count, Prefetch
 from django.db.models.deletion import ProtectedError
 from django.utils.translation import gettext_lazy as _
 
+from django_filters import OrderingFilter
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiParameter, extend_schema, extend_schema_view
 from rest_framework.decorators import action
@@ -24,6 +25,11 @@ class ThemaFilterSet(FilterSet):
         lookup_expr="in",
         distinct=True,
         help_text="Filter thema's op basis van een lijst met producttype uuid's.",
+    )
+
+    ordering = OrderingFilter(
+        fields=("naam", "id"),
+        help_text=_("standaard wordt er gesorteerd op -id"),
     )
 
     class Meta:

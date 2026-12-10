@@ -145,6 +145,26 @@ paths:
         schema:
           type: string
         description: naam van de actie.
+      - in: query
+        name: ordering
+        schema:
+          type: array
+          items:
+            type: string
+            enum:
+            - -id
+            - -naam
+            - id
+            - naam
+        description: |-
+          standaard wordt er gesorteerd op -id
+
+          * `naam` - Naam
+          * `-naam` - Naam (aflopend)
+          * `id` - Id
+          * `-id` - Id (aflopend)
+        explode: false
+        style: form
       - name: page
         required: false
         in: query
@@ -991,6 +1011,26 @@ paths:
         schema:
           type: string
         description: Naam van het bestand.
+      - in: query
+        name: ordering
+        schema:
+          type: array
+          items:
+            type: string
+            enum:
+            - -bestand
+            - -id
+            - bestand
+            - id
+        description: |-
+          standaard wordt er gesorteerd op -id
+
+          * `bestand` - Bestand
+          * `-bestand` - Bestand (aflopend)
+          * `id` - Id
+          * `-id` - Id (aflopend)
+        explode: false
+        style: form
       - name: page
         required: false
         in: query
@@ -2753,19 +2793,26 @@ paths:
       description: Deze lijst kan gefilterd wordt met query-string parameters.
       summary: Alle CONTENTELEMENTLABELS opvragen.
       parameters:
-      - name: page
-        required: false
-        in: query
-        description: Een pagina binnen de gepagineerde set resultaten.
+      - in: query
+        name: ordering
         schema:
-          type: integer
-      - name: page_size
-        required: false
-        in: query
-        description: 'Het aantal resultaten terug te geven per pagina. (default: 100,
-          maximum: 500).'
-        schema:
-          type: integer
+          type: array
+          items:
+            type: string
+            enum:
+            - -id
+            - -naam
+            - id
+            - naam
+        description: |-
+          standaard wordt er gesorteerd op naam
+
+          * `naam` - Naam
+          * `-naam` - Naam (aflopend)
+          * `id` - Id
+          * `-id` - Id (aflopend)
+        explode: false
+        style: form
       tags:
       - contentlabels
       security:
@@ -2782,7 +2829,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PaginatedContentLabelList'
+                type: array
+                items:
+                  $ref: '#/components/schemas/ContentLabel'
           description: ''
         '400':
           headers:
@@ -2836,19 +2885,26 @@ paths:
         name: naam__iexact
         schema:
           type: string
-      - name: page
-        required: false
-        in: query
-        description: Een pagina binnen de gepagineerde set resultaten.
+      - in: query
+        name: ordering
         schema:
-          type: integer
-      - name: page_size
-        required: false
-        in: query
-        description: 'Het aantal resultaten terug te geven per pagina. (default: 100,
-          maximum: 500).'
-        schema:
-          type: integer
+          type: array
+          items:
+            type: string
+            enum:
+            - -id
+            - -naam
+            - id
+            - naam
+        description: |-
+          standaard wordt er gesorteerd op naam
+
+          * `naam` - Naam
+          * `-naam` - Naam (aflopend)
+          * `id` - Id
+          * `-id` - Id (aflopend)
+        explode: false
+        style: form
       - in: query
         name: uuid
         schema:
@@ -2890,25 +2946,23 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PaginatedFacetTypeList'
+                type: array
+                items:
+                  $ref: '#/components/schemas/FacetType'
               examples:
                 FacettypeResponse:
                   value:
-                    count: 123
-                    next: http://api.example.org/accounts/?page=4
-                    previous: http://api.example.org/accounts/?page=2
-                    results:
-                    - uuid: 497f6eca-6276-4993-bfeb-53cbbbba6f08
-                      naam: doelgroep
-                      omschrijving: De doelgroep van het producttype
-                      facetteerbaar: true
-                      meervoudig_toegestaan: true
-                      verplicht: false
-                      waarden:
-                      - uuid: 41ec14a8-ca7d-43a9-a4a8-46f9587c8d91
-                        naam: inwoners
-                        omschrijving: ''
-                        actief: true
+                  - uuid: 497f6eca-6276-4993-bfeb-53cbbbba6f08
+                    naam: doelgroep
+                    omschrijving: De doelgroep van het producttype
+                    facetteerbaar: true
+                    meervoudig_toegestaan: true
+                    verplicht: false
+                    waarden:
+                    - uuid: 41ec14a8-ca7d-43a9-a4a8-46f9587c8d91
+                      naam: inwoners
+                      omschrijving: ''
+                      actief: true
                   summary: facettype response
           description: ''
         '400':
@@ -3388,6 +3442,26 @@ paths:
         schema:
           type: string
         description: Naam van de link.
+      - in: query
+        name: ordering
+        schema:
+          type: array
+          items:
+            type: string
+            enum:
+            - -id
+            - -naam
+            - id
+            - naam
+        description: |-
+          standaard wordt er gesorteerd op -id
+
+          * `naam` - Naam
+          * `-naam` - Naam (aflopend)
+          * `id` - Id
+          * `-id` - Id (aflopend)
+        explode: false
+        style: form
       - name: page
         required: false
         in: query
@@ -5818,6 +5892,26 @@ paths:
           type: string
         description: De Nederlandse naam van het producttype
       - in: query
+        name: ordering
+        schema:
+          type: array
+          items:
+            type: string
+            enum:
+            - -code
+            - -id
+            - code
+            - id
+        description: |-
+          standaard wordt er gesorteerd op -id
+
+          * `code` - Code
+          * `-code` - Code (aflopend)
+          * `id` - Id
+          * `-id` - Id (aflopend)
+        explode: false
+        style: form
+      - in: query
         name: organisaties__code
         schema:
           type: string
@@ -7684,19 +7778,26 @@ paths:
         schema:
           type: string
         description: Unieke naam van het json schema.
-      - name: page
-        required: false
-        in: query
-        description: Een pagina binnen de gepagineerde set resultaten.
+      - in: query
+        name: ordering
         schema:
-          type: integer
-      - name: page_size
-        required: false
-        in: query
-        description: 'Het aantal resultaten terug te geven per pagina. (default: 100,
-          maximum: 500).'
-        schema:
-          type: integer
+          type: array
+          items:
+            type: string
+            enum:
+            - -id
+            - -naam
+            - id
+            - naam
+        description: |-
+          standaard wordt er gesorteerd op naam
+
+          * `naam` - Naam
+          * `-naam` - Naam (aflopend)
+          * `id` - Id
+          * `-id` - Id (aflopend)
+        explode: false
+        style: form
       tags:
       - schemas
       security:
@@ -7713,22 +7814,20 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PaginatedJsonSchemaList'
+                type: array
+                items:
+                  $ref: '#/components/schemas/JsonSchema'
               examples:
                 SchemaResponse:
                   value:
-                    count: 123
-                    next: http://api.example.org/accounts/?page=4
-                    previous: http://api.example.org/accounts/?page=2
-                    results:
-                    - naam: parkeervergunning-verbruiksobject
-                      schema:
-                        type: object
-                        properties:
-                          uren:
-                            type: number
-                        required:
-                        - uren
+                  - naam: parkeervergunning-verbruiksobject
+                    schema:
+                      type: object
+                      properties:
+                        uren:
+                          type: number
+                      required:
+                      - uren
                   summary: schema response
           description: ''
         '400':
@@ -8210,6 +8309,26 @@ paths:
         schema:
           type: string
         description: Naam van het thema.
+      - in: query
+        name: ordering
+        schema:
+          type: array
+          items:
+            type: string
+            enum:
+            - -id
+            - -naam
+            - id
+            - naam
+        description: |-
+          standaard wordt er gesorteerd op -id
+
+          * `naam` - Naam
+          * `-naam` - Naam (aflopend)
+          * `id` - Id
+          * `-id` - Id (aflopend)
+        explode: false
+        style: form
       - name: page
         required: false
         in: query
@@ -10413,75 +10532,6 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/ContentElement'
-    PaginatedContentLabelList:
-      type: object
-      required:
-      - count
-      - results
-      properties:
-        count:
-          type: integer
-          example: 123
-        next:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?page=4
-        previous:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?page=2
-        results:
-          type: array
-          items:
-            $ref: '#/components/schemas/ContentLabel'
-    PaginatedFacetTypeList:
-      type: object
-      required:
-      - count
-      - results
-      properties:
-        count:
-          type: integer
-          example: 123
-        next:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?page=4
-        previous:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?page=2
-        results:
-          type: array
-          items:
-            $ref: '#/components/schemas/FacetType'
-    PaginatedJsonSchemaList:
-      type: object
-      required:
-      - count
-      - results
-      properties:
-        count:
-          type: integer
-          example: 123
-        next:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?page=4
-        previous:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?page=2
-        results:
-          type: array
-          items:
-            $ref: '#/components/schemas/JsonSchema'
     PaginatedLinkList:
       type: object
       required:

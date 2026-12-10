@@ -35,41 +35,36 @@ class TestFacetTypeViewSet(BaseApiTestCase):
         response = self.client.get(self.list_url)
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(len(response.json()["results"]), 0)
+        self.assertEqual(len(response.json()), 0)
         self.assertFalse(FacetType.objects.exists())
 
         FacetTypeFactory.create()
         response = self.client.get(self.list_url)
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(len(response.json()["results"]), 1)
+        self.assertEqual(len(response.json()), 1)
         self.assertEqual(FacetType.objects.all().count(), 1)
 
         facet_type = FacetType.objects.get()
         self.assertEqual(
             response.json(),
-            {
-                "count": 1,
-                "next": None,
-                "previous": None,
-                "results": [
-                    {
-                        "uuid": str(facet_type.uuid),
-                        "naam": facet_type.naam,
-                        "omschrijving": facet_type.omschrijving,
-                        "facetteerbaar": facet_type.facetteerbaar,
-                        "meervoudig_toegestaan": facet_type.meervoudig_toegestaan,
-                        "verplicht": facet_type.verplicht,
-                        "waarden": [],
-                    }
-                ],
-            },
+            [
+                {
+                    "uuid": str(facet_type.uuid),
+                    "naam": facet_type.naam,
+                    "omschrijving": facet_type.omschrijving,
+                    "facetteerbaar": facet_type.facetteerbaar,
+                    "meervoudig_toegestaan": facet_type.meervoudig_toegestaan,
+                    "verplicht": facet_type.verplicht,
+                    "waarden": [],
+                }
+            ],
         )
 
         FacetTypeFactory.create_batch(4)
         response = self.client.get(self.list_url)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(len(response.json()["results"]), 5)
+        self.assertEqual(len(response.json()), 5)
         self.assertEqual(FacetType.objects.all().count(), 5)
 
     def test_detail(self):
@@ -158,61 +153,53 @@ class TestFacetTypeViewSet(BaseApiTestCase):
         with self.subTest("facetteerbaar"):
             response = self.client.get(self.list_url, {"facetteerbaar": True})
             self.assertEqual(response.status_code, status.HTTP_200_OK)
-            self.assertEqual(len(response.json()["results"]), 2)
+            self.assertEqual(len(response.json()), 2)
 
         with self.subTest("meervoudig_toegestaan"):
             response = self.client.get(self.list_url, {"meervoudig_toegestaan": True})
             self.assertEqual(response.status_code, status.HTTP_200_OK)
-            self.assertEqual(len(response.json()["results"]), 3)
+            self.assertEqual(len(response.json()), 3)
 
         with self.subTest("verplicht"):
             response = self.client.get(self.list_url, {"verplicht": True})
             self.assertEqual(response.status_code, status.HTTP_200_OK)
-            self.assertEqual(len(response.json()["results"]), 1)
+            self.assertEqual(len(response.json()), 1)
 
         with self.subTest("uuid"):
             response = self.client.get(self.list_url, {"uuid": str(facet_type.uuid)})
             self.assertEqual(response.status_code, status.HTTP_200_OK)
-            self.assertEqual(len(response.json()["results"]), 1)
-            self.assertEqual(
-                response.json()["results"][0]["uuid"], str(facet_type.uuid)
-            )
+            self.assertEqual(len(response.json()), 1)
+            self.assertEqual(response.json()[0]["uuid"], str(facet_type.uuid))
             # random uuid
             response = self.client.get(self.list_url, {"uuid": str(uuid.uuid4())})
             self.assertEqual(response.status_code, status.HTTP_200_OK)
-            self.assertEqual(len(response.json()["results"]), 0)
+            self.assertEqual(len(response.json()), 0)
 
         with self.subTest("naam__iexact"):
             response = self.client.get(self.list_url, {"naam__iexact": "test_a"})
             self.assertEqual(response.status_code, status.HTTP_200_OK)
-            self.assertEqual(len(response.json()["results"]), 1)
-            self.assertEqual(
-                response.json()["results"][0]["uuid"], str(facet_type.uuid)
-            )
+            self.assertEqual(len(response.json()), 1)
+            self.assertEqual(response.json()[0]["uuid"], str(facet_type.uuid))
             # random name
             response = self.client.get(self.list_url, {"naam__iexact": "test_test"})
             self.assertEqual(response.status_code, status.HTTP_200_OK)
-            self.assertEqual(len(response.json()["results"]), 0)
+            self.assertEqual(len(response.json()), 0)
 
         with self.subTest("waarden__uuid"):
             response = self.client.get(
                 self.list_url, {"waarden__uuid": str(facet_type.waarden.first().uuid)}
             )
             self.assertEqual(response.status_code, status.HTTP_200_OK)
-            self.assertEqual(len(response.json()["results"]), 1)
-            self.assertEqual(
-                response.json()["results"][0]["uuid"], str(facet_type.uuid)
-            )
+            self.assertEqual(len(response.json()), 1)
+            self.assertEqual(response.json()[0]["uuid"], str(facet_type.uuid))
 
         with self.subTest("waarden__naam"):
             response = self.client.get(
                 self.list_url, {"waarden__naam": str(facet_type.waarden.first().naam)}
             )
             self.assertEqual(response.status_code, status.HTTP_200_OK)
-            self.assertEqual(len(response.json()["results"]), 1)
-            self.assertEqual(
-                response.json()["results"][0]["naam"], str(facet_type.naam)
-            )
+            self.assertEqual(len(response.json()), 1)
+            self.assertEqual(response.json()[0]["naam"], str(facet_type.naam))
 
         with self.subTest("waarden__actief"):
             waarden = facet_type.waarden.first()
@@ -220,10 +207,8 @@ class TestFacetTypeViewSet(BaseApiTestCase):
             waarden.save()
             response = self.client.get(self.list_url, {"waarden__actief": False})
             self.assertEqual(response.status_code, status.HTTP_200_OK)
-            self.assertEqual(len(response.json()["results"]), 1)
-            self.assertEqual(
-                response.json()["results"][0]["uuid"], str(facet_type.uuid)
-            )
+            self.assertEqual(len(response.json()), 1)
+            self.assertEqual(response.json()[0]["uuid"], str(facet_type.uuid))
 
     def _detail_url(self, facet_type):
         return reverse_lazy("facet_type-detail", kwargs={"uuid": str(facet_type.uuid)})

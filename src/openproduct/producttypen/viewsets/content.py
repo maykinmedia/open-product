@@ -52,6 +52,17 @@ class ContentElementFilterSet(FilterSet):
         }
 
 
+class ContentLabelFilterSet(FilterSet):
+    ordering = django_filters.OrderingFilter(
+        fields=("naam", "id"),
+        help_text=_("standaard wordt er gesorteerd op naam"),
+    )
+
+    class Meta:
+        model = ContentLabel
+        fields = {}
+
+
 @extend_schema_view(
     list=extend_schema(
         summary="Alle CONTENTELEMENTEN opvragen.",
@@ -147,3 +158,5 @@ class ContentLabelViewSet(mixins.ListModelMixin, GenericViewSet):
     queryset = ContentLabel.objects.all()
     serializer_class = ContentLabelSerializer
     lookup_field = "uuid"
+    filterset_class = ContentLabelFilterSet
+    pagination_class = None
