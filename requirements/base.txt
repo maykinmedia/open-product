@@ -85,6 +85,7 @@ django==5.2.19
     #   django-csp
     #   django-filter
     #   django-formtools
+    #   django-js-asset
     #   django-jsonform
     #   django-log-outgoing-requests
     #   django-markup
@@ -150,6 +151,8 @@ django-formtools==2.5.1
     # via django-two-factor-auth
 django-ipware==7.0.1
     # via django-structlog
+django-js-asset==5.0.0
+    # via django-tree-queries
 django-jsonform==2.23.1
     # via
     #   mozilla-django-oidc-db
@@ -212,6 +215,8 @@ django-timeline-logger==5.0.0
     # via -r requirements/base.in
 django-timezone-field==7.0
     # via django-celery-beat
+django-tree-queries==0.30.1
+    # via -r requirements/base.in
 django-two-factor-auth==1.18.1
     # via maykin-2fa
 django-upgrade-check==1.1.0

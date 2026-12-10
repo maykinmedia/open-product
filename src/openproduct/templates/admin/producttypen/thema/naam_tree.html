@@ -1,0 +1,23 @@
+{% load i18n %}
+{% comment %}
+    Like TreeAdmin.indented_title (django-tree-queries), with a toggle below the
+    naam which shows the linked producttypen.
+{% endcomment %}
+<div class="thema-tree">
+    <div class="box">
+        <div class="box-drawing">{% for _ in tree_lines %}<i class="l"></i>{% endfor %}{% if thema.tree_depth %}<i class="a"></i>{% endif %}</div>
+        <div class="box-text ellipsize" style="text-indent:{{ indent }}px"><a href="{% url 'admin:producttypen_thema_change' thema.pk %}">{{ thema }}</a></div>
+    </div>
+    {% with producttypen=thema.producttypen.all %}
+        {% if producttypen %}
+            <details class="thema-tree__producttypen" style="margin-left:{{ indent }}px">
+                <summary>{% blocktranslate count counter=producttypen|length %}{{ counter }} producttype{% plural %}{{ counter }} producttypen{% endblocktranslate %}</summary>
+                <ul>
+                    {% for producttype in producttypen %}
+                        <li><a href="{% url 'admin:producttypen_producttype_change' producttype.pk %}">{{ producttype }}</a></li>
+                    {% endfor %}
+                </ul>
+            </details>
+        {% endif %}
+    {% endwith %}
+</div>

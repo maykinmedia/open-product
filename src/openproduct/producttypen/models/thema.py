@@ -2,6 +2,7 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 import reversion
+from tree_queries.query import TreeQuerySet
 
 from openproduct.producttypen.models.validators import (
     check_for_circular_reference,
@@ -24,6 +25,22 @@ class Thema(BasePublishableModel):
         null=True,
         blank=True,
         on_delete=models.PROTECT,
+        # django-tree-queries expects the parent column to be named ``parent_id``.
+        db_column="parent_id",
+    )
+
+    # Alias of ``hoofd_thema`` for django-tree-queries, which expects a field named
+    # ``parent``. It does not have a column of its own.
+    parent = models.ForeignObject(
+        "self",
+        on_delete=models.DO_NOTHING,
+        from_fields=["hoofd_thema"],
+        to_fields=["id"],
+        related_name="+",
+        null=True,
+        blank=True,
+        editable=False,
+        serialize=False,
     )
 
     beschrijving = models.TextField(
@@ -38,6 +55,8 @@ class Thema(BasePublishableModel):
         default=False,
         help_text=_("Geeft aan of het thema getoond kan worden."),
     )
+
+    objects = TreeQuerySet.as_manager()
 
     class Meta:
         verbose_name = _("thema")

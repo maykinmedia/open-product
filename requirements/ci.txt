@@ -156,6 +156,7 @@ django==5.2.19
     #   django-csp
     #   django-filter
     #   django-formtools
+    #   django-js-asset
     #   django-jsonform
     #   django-log-outgoing-requests
     #   django-markup
@@ -241,6 +242,10 @@ django-ipware==7.0.1
     #   -c requirements/base.txt
     #   -r requirements/base.txt
     #   django-structlog
+django-js-asset==5.0.0
+    # via
+    #   -c requirements/base.txt
+    #   -r requirements/base.txt
 django-jsonform==2.23.1
     # via
     #   -c requirements/base.txt
@@ -352,6 +357,10 @@ django-timezone-field==7.0
     #   -c requirements/base.txt
     #   -r requirements/base.txt
     #   django-celery-beat
+django-tree-queries==0.30.1
+    # via
+    #   -c requirements/base.txt
+    #   -r requirements/base.txt
 django-two-factor-auth==1.18.1
     # via
     #   -c requirements/base.txt
