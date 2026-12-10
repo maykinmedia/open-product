@@ -15,6 +15,7 @@ class TestProductTypeAdminForm(TestCase):
             "naam": "test",
             "code": "TEST-123",
             "uniforme_product_naam": self.upn,
+            "overheidsproduct": True,
             "beschrijving": "beschrijving",
             "samenvatting": "samenvatting",
             "interne_opmerkingen": "interne opmerkingen",
@@ -99,47 +100,46 @@ class TestProductTypeAdminForm(TestCase):
             form = ProductTypeAdminForm(data=data)
             self.assertEqual(form.errors, {})
 
-    def test_upl_doelgroep(self):
+    def test_upn_overheidsproduct(self):
         ThemaFactory.create()
+        error = {
+            "uniforme_product_naam": [
+                "Een uniforme product naam is alleen toegestaan (en verplicht) als overheidsproduct 'True' is"
+            ]
+        }
 
-        for doelgroep in (
-            DoelgroepChoices.BEDRIJVEN_EN_INSTELLINGEN,
-            DoelgroepChoices.BURGERS,
-        ):
-            with self.subTest(f"doelgroep {doelgroep}"):
-                data = self.data | {
-                    "uniforme_product_naam": None,
-                    "doelgroep": doelgroep,
-                    "themas": Thema.objects.all(),
-                }
-                form = ProductTypeAdminForm(data=data)
+        with self.subTest("overheidsproduct without upn"):
+            data = self.data | {
+                "uniforme_product_naam": None,
+                "overheidsproduct": True,
+                "themas": Thema.objects.all(),
+            }
+            form = ProductTypeAdminForm(data=data)
+            self.assertEqual(form.errors, error)
 
-                self.assertEqual(
-                    form.errors,
-                    {
-                        "doelgroep": [
-                            "Bij de doelgroep `Burgers` of `Bedrijven en instellingen` is een uniforme product naam verplicht."
-                        ]
-                    },
-                )
+        with self.subTest("overheidsproduct with upn"):
+            data = self.data | {
+                "uniforme_product_naam": self.upn,
+                "overheidsproduct": True,
+                "themas": Thema.objects.all(),
+            }
+            form = ProductTypeAdminForm(data=data)
+            self.assertEqual(form.errors, {})
 
-                data["uniforme_product_naam"] = self.upn
-                form = ProductTypeAdminForm(data=data)
-                self.assertEqual(form.errors, {})
+        with self.subTest("no overheidsproduct without upn"):
+            data = self.data | {
+                "uniforme_product_naam": None,
+                "overheidsproduct": False,
+                "themas": Thema.objects.all(),
+            }
+            form = ProductTypeAdminForm(data=data)
+            self.assertEqual(form.errors, {})
 
-        for doelgroep in (
-            DoelgroepChoices.INTERNE_ORGANISATIE,
-            DoelgroepChoices.SAMENWERKINGSPARTNERS,
-        ):
-            with self.subTest(f"doelgroep {doelgroep}"):
-                data = self.data | {
-                    "uniforme_product_naam": None,
-                    "doelgroep": doelgroep,
-                    "themas": Thema.objects.all(),
-                }
-                form = ProductTypeAdminForm(data=data)
-                self.assertEqual(form.errors, {})
-
-                data["uniforme_product_naam"] = self.upn
-                form = ProductTypeAdminForm(data=data)
-                self.assertEqual(form.errors, {})
+        with self.subTest("no overheidsproduct with upn"):
+            data = self.data | {
+                "uniforme_product_naam": self.upn,
+                "overheidsproduct": False,
+                "themas": Thema.objects.all(),
+            }
+            form = ProductTypeAdminForm(data=data)
+            self.assertEqual(form.errors, error)

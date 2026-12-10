@@ -6050,6 +6050,7 @@ paths:
                     results:
                     - uuid: 497f6eca-6276-4993-bfeb-53cbbbba6f08
                       uniforme_product_naam: parkeervergunning
+                      overheidsproduct: true
                       doelgroep: burgers
                       themas:
                       - uuid: 497f6eca-6276-4993-bfeb-53cbbbba6f08
@@ -6242,6 +6243,7 @@ paths:
               ProducttypeRequest:
                 value:
                   uniforme_product_naam: aanleunwoning
+                  overheidsproduct: true
                   doelgroep: burgers
                   thema_uuids:
                   - 497f6eca-6276-4993-bfeb-53cbbbba6f08
@@ -6308,6 +6310,7 @@ paths:
                   value:
                     uuid: 497f6eca-6276-4993-bfeb-53cbbbba6f08
                     uniforme_product_naam: parkeervergunning
+                    overheidsproduct: true
                     doelgroep: burgers
                     themas:
                     - uuid: 497f6eca-6276-4993-bfeb-53cbbbba6f08
@@ -6524,6 +6527,7 @@ paths:
                   value:
                     uuid: 497f6eca-6276-4993-bfeb-53cbbbba6f08
                     uniforme_product_naam: parkeervergunning
+                    overheidsproduct: true
                     doelgroep: burgers
                     themas:
                     - uuid: 497f6eca-6276-4993-bfeb-53cbbbba6f08
@@ -6723,6 +6727,7 @@ paths:
               ProducttypeRequest:
                 value:
                   uniforme_product_naam: aanleunwoning
+                  overheidsproduct: true
                   doelgroep: burgers
                   thema_uuids:
                   - 497f6eca-6276-4993-bfeb-53cbbbba6f08
@@ -6789,6 +6794,7 @@ paths:
                   value:
                     uuid: 497f6eca-6276-4993-bfeb-53cbbbba6f08
                     uniforme_product_naam: parkeervergunning
+                    overheidsproduct: true
                     doelgroep: burgers
                     themas:
                     - uuid: 497f6eca-6276-4993-bfeb-53cbbbba6f08
@@ -6990,6 +6996,7 @@ paths:
               ProducttypeRequest:
                 value:
                   uniforme_product_naam: aanleunwoning
+                  overheidsproduct: true
                   doelgroep: burgers
                   thema_uuids:
                   - 497f6eca-6276-4993-bfeb-53cbbbba6f08
@@ -7055,6 +7062,7 @@ paths:
                   value:
                     uuid: 497f6eca-6276-4993-bfeb-53cbbbba6f08
                     uniforme_product_naam: parkeervergunning
+                    overheidsproduct: true
                     doelgroep: burgers
                     themas:
                     - uuid: 497f6eca-6276-4993-bfeb-53cbbbba6f08
@@ -10902,6 +10910,12 @@ components:
           minLength: 1
           description: Uniforme product naam
           nullable: true
+        overheidsproduct:
+          type: boolean
+          default: true
+          description: Geeft aan of het producttype een overheidsproduct is. Indien
+            'True', is een uniforme product naam verplicht; indien 'False', mag er
+            geen uniforme product naam worden opgegeven.
         doelgroep:
           allOf:
           - $ref: '#/components/schemas/DoelgroepEnum'
@@ -11238,6 +11252,12 @@ components:
           type: string
           description: Uniforme product naam
           nullable: true
+        overheidsproduct:
+          type: boolean
+          default: true
+          description: Geeft aan of het producttype een overheidsproduct is. Indien
+            'True', is een uniforme product naam verplicht; indien 'False', mag er
+            geen uniforme product naam worden opgegeven.
         doelgroep:
           allOf:
           - $ref: '#/components/schemas/DoelgroepEnum'
@@ -11454,6 +11474,12 @@ components:
           minLength: 1
           description: Uniforme product naam
           nullable: true
+        overheidsproduct:
+          type: boolean
+          default: true
+          description: Geeft aan of het producttype een overheidsproduct is. Indien
+            'True', is een uniforme product naam verplicht; indien 'False', mag er
+            geen uniforme product naam worden opgegeven.
         doelgroep:
           allOf:
           - $ref: '#/components/schemas/DoelgroepEnum'
@@ -11820,6 +11846,7 @@ tags:
     ## Opvragen en bewerken van PRODUCTTYPEN.
 
     ### Opmerkingen
+    - Een upn moet gezet worden als overheidsproduct `True` is. Bij `False` is een upn niet toegestaan.
     - Bij het aanmaken en wijzigen van een producttype kan bij `thema_uuids`, `locatie_uuids` & `facetwaarden_uuids` een lijst met uuids worden meegegeven.
         - `thema_uuids` moet minimaal 1 uuid bevatten.
         - `facetwaarden_uuids` moet een waarde bevatten van elk facettype dat `verplicht` is.
