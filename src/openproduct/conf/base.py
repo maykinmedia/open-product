@@ -30,6 +30,7 @@ INSTALLED_APPS += [
     "django_celery_beat",
     "reversion",
     "reversion_compare",
+    "tree_queries",
     "openproduct.accounts",
     "openproduct.logging",
     "openproduct.utils",

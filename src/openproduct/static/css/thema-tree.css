@@ -1,0 +1,63 @@
+/* Thema changelist: the linked producttypen are listed below the naam of each thema. */
+
+/* The cell is taller than one line, keep the branch at the naam instead of halfway. */
+.thema-tree .box-drawing i.a {
+    --_y: calc(8px + 0.5lh);
+    background:
+        var(--_line) var(--_x) 0 / var(--_w) 100%,
+        var(--_line) var(--_x) var(--_y) / 10px var(--_w);
+}
+
+.thema-tree__producttypen {
+    padding-left: 1em;
+    font-size: 0.9em;
+}
+
+.thema-tree__producttypen summary {
+    display: block;
+    list-style: none;
+    cursor: pointer;
+    color: var(--body-quiet-color);
+}
+
+.thema-tree__producttypen summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Same arrow as the tree's own collapse toggle (tree_queries/tree_admin.css). */
+.thema-tree__producttypen summary::before {
+    content: "\25E2";
+    display: inline-block;
+    margin-right: 0.5em;
+    font-size: 1rem;
+    transition: 0.1s transform;
+    transform: rotate(-45deg);
+}
+
+.thema-tree__producttypen[open] summary::before {
+    transform: rotate(0deg);
+}
+
+.thema-tree__producttypen ul {
+    margin: 0;
+    padding: 0 0 0 1.5em;
+}
+
+.thema-tree__producttypen li {
+    padding: 2px 0;
+    list-style: none;
+    white-space: nowrap;
+}
+
+.thema-tree__producttypen li::before {
+    content: "↳ ";
+    color: var(--body-quiet-color);
+}
+
+/* The toggle fills its cell and rotates around its centre. In a cell made taller
+   by the producttypen that swings it out of the (clipped) cell, so keep it the
+   height of a single line row. */
+.field-collapse_column .collapse-toggle {
+    bottom: auto;
+    height: calc(16px + 1lh);
+}
