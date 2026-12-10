@@ -47,7 +47,7 @@ class ProductType(BasePublishableModel, TranslatableModel):
     code = models.CharField(
         verbose_name=_("code"),
         max_length=255,
-        help_text=_("code van het producttype."),
+        help_text=_("Unieke code van het producttype."),
         unique=True,
         validators=[validate_producttype_code],
     )

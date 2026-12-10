@@ -162,7 +162,7 @@ paths:
         name: producttype__code
         schema:
           type: string
-        description: code van het producttype.
+        description: Unieke code van het producttype.
       - in: query
         name: producttype__naam
         schema:
@@ -1008,7 +1008,7 @@ paths:
         name: producttype__code
         schema:
           type: string
-        description: code van het producttype.
+        description: Unieke code van het producttype.
       - in: query
         name: producttype__naam
         schema:
@@ -2027,7 +2027,7 @@ paths:
         name: producttype__code
         schema:
           type: string
-        description: code van het producttype.
+        description: Unieke code van het producttype.
       - in: query
         name: producttype__naam
         schema:
@@ -3405,7 +3405,7 @@ paths:
         name: producttype__code
         schema:
           type: string
-        description: code van het producttype.
+        description: Unieke code van het producttype.
       - in: query
         name: producttype__naam
         schema:
@@ -4980,7 +4980,7 @@ paths:
         name: producttype__code
         schema:
           type: string
-        description: code van het producttype.
+        description: Unieke code van het producttype.
       - in: query
         name: producttype__naam
         schema:
@@ -5708,7 +5708,7 @@ paths:
         name: code
         schema:
           type: string
-        description: code van het producttype.
+        description: Unieke code van het producttype.
       - in: query
         name: contacten__naam__contains
         schema:
@@ -5991,7 +5991,7 @@ paths:
         name: verbruiksobject_schema__naam
         schema:
           type: string
-        description: Naam van het json schema.
+        description: Unieke naam van het json schema.
       - in: query
         name: verzoektypen__url
         schema:
@@ -7678,12 +7678,12 @@ paths:
         name: naam
         schema:
           type: string
-        description: Naam van het json schema.
+        description: Unieke naam van het json schema.
       - in: query
         name: naam__contains
         schema:
           type: string
-        description: Naam van het json schema.
+        description: Unieke naam van het json schema.
       - name: page
         required: false
         in: query
@@ -9422,7 +9422,7 @@ components:
       properties:
         naam:
           type: string
-          description: Naam van het json schema.
+          description: Unieke naam van het json schema.
           maxLength: 200
         schema:
           type: object
@@ -9436,7 +9436,7 @@ components:
         naam:
           type: string
           minLength: 1
-          description: Naam van het json schema.
+          description: Unieke naam van het json schema.
           maxLength: 200
         schema:
           type: object
@@ -9928,7 +9928,7 @@ components:
           readOnly: true
         code:
           type: string
-          description: code van het producttype.
+          description: Unieke code van het producttype.
           pattern: ^[A-Z0-9-]+$
           maxLength: 255
         naam:
@@ -10098,7 +10098,7 @@ components:
         code:
           type: string
           minLength: 1
-          description: code van het producttype.
+          description: Unieke code van het producttype.
           pattern: ^[A-Z0-9-]+$
           maxLength: 255
         naam:
@@ -10791,7 +10791,7 @@ components:
         naam:
           type: string
           minLength: 1
-          description: Naam van het json schema.
+          description: Unieke naam van het json schema.
           maxLength: 200
         schema:
           type: object
@@ -10995,7 +10995,7 @@ components:
         code:
           type: string
           minLength: 1
-          description: code van het producttype.
+          description: Unieke code van het producttype.
           pattern: ^[A-Z0-9-]+$
           maxLength: 255
         toegestane_statussen:
@@ -11360,7 +11360,7 @@ components:
           description: De datum waarop het object voor het laatst is gewijzigd.
         code:
           type: string
-          description: code van het producttype.
+          description: Unieke code van het producttype.
           pattern: ^[A-Z0-9-]+$
           maxLength: 255
         toegestane_statussen:
@@ -11422,7 +11422,7 @@ components:
           readOnly: true
         code:
           type: string
-          description: code van het producttype.
+          description: Unieke code van het producttype.
           pattern: ^[A-Z0-9-]+$
           maxLength: 255
         upl_naam:
@@ -11547,7 +11547,7 @@ components:
         code:
           type: string
           minLength: 1
-          description: code van het producttype.
+          description: Unieke code van het producttype.
           pattern: ^[A-Z0-9-]+$
           maxLength: 255
         toegestane_statussen:

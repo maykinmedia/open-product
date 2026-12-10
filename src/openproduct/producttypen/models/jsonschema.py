@@ -17,7 +17,10 @@ logger = structlog.stdlib.get_logger(__name__)
 @reversion.register()
 class JsonSchema(models.Model):
     naam = models.CharField(
-        _("naam"), help_text=_("Naam van het json schema."), max_length=200, unique=True
+        _("naam"),
+        help_text=_("Unieke naam van het json schema."),
+        max_length=200,
+        unique=True,
     )
 
     schema = models.JSONField(
