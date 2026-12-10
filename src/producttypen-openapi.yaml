@@ -145,6 +145,26 @@ paths:
         schema:
           type: string
         description: naam van de actie.
+      - in: query
+        name: ordering
+        schema:
+          type: array
+          items:
+            type: string
+            enum:
+            - -id
+            - -naam
+            - id
+            - naam
+        description: |-
+          standaard wordt er gesorteerd op -id
+
+          * `naam` - Naam
+          * `-naam` - Naam (aflopend)
+          * `id` - Id
+          * `-id` - Id (aflopend)
+        explode: false
+        style: form
       - name: page
         required: false
         in: query
@@ -991,6 +1011,26 @@ paths:
         schema:
           type: string
         description: Naam van het bestand.
+      - in: query
+        name: ordering
+        schema:
+          type: array
+          items:
+            type: string
+            enum:
+            - -bestand
+            - -id
+            - bestand
+            - id
+        description: |-
+          standaard wordt er gesorteerd op -id
+
+          * `bestand` - Bestand
+          * `-bestand` - Bestand (aflopend)
+          * `id` - Id
+          * `-id` - Id (aflopend)
+        explode: false
+        style: form
       - name: page
         required: false
         in: query
@@ -2753,6 +2793,26 @@ paths:
       description: Deze lijst kan gefilterd wordt met query-string parameters.
       summary: Alle CONTENTELEMENTLABELS opvragen.
       parameters:
+      - in: query
+        name: ordering
+        schema:
+          type: array
+          items:
+            type: string
+            enum:
+            - -id
+            - -naam
+            - id
+            - naam
+        description: |-
+          standaard wordt er gesorteerd op naam
+
+          * `naam` - Naam
+          * `-naam` - Naam (aflopend)
+          * `id` - Id
+          * `-id` - Id (aflopend)
+        explode: false
+        style: form
       - name: page
         required: false
         in: query
@@ -2836,6 +2896,26 @@ paths:
         name: naam__iexact
         schema:
           type: string
+      - in: query
+        name: ordering
+        schema:
+          type: array
+          items:
+            type: string
+            enum:
+            - -id
+            - -naam
+            - id
+            - naam
+        description: |-
+          standaard wordt er gesorteerd op naam
+
+          * `naam` - Naam
+          * `-naam` - Naam (aflopend)
+          * `id` - Id
+          * `-id` - Id (aflopend)
+        explode: false
+        style: form
       - name: page
         required: false
         in: query
@@ -3388,6 +3468,26 @@ paths:
         schema:
           type: string
         description: Naam van de link.
+      - in: query
+        name: ordering
+        schema:
+          type: array
+          items:
+            type: string
+            enum:
+            - -id
+            - -naam
+            - id
+            - naam
+        description: |-
+          standaard wordt er gesorteerd op -id
+
+          * `naam` - Naam
+          * `-naam` - Naam (aflopend)
+          * `id` - Id
+          * `-id` - Id (aflopend)
+        explode: false
+        style: form
       - name: page
         required: false
         in: query
@@ -5818,6 +5918,26 @@ paths:
           type: string
         description: De Nederlandse naam van het producttype
       - in: query
+        name: ordering
+        schema:
+          type: array
+          items:
+            type: string
+            enum:
+            - -code
+            - -id
+            - code
+            - id
+        description: |-
+          standaard wordt er gesorteerd op -id
+
+          * `code` - Code
+          * `-code` - Code (aflopend)
+          * `id` - Id
+          * `-id` - Id (aflopend)
+        explode: false
+        style: form
+      - in: query
         name: organisaties__code
         schema:
           type: string
@@ -7684,6 +7804,26 @@ paths:
         schema:
           type: string
         description: Unieke naam van het json schema.
+      - in: query
+        name: ordering
+        schema:
+          type: array
+          items:
+            type: string
+            enum:
+            - -id
+            - -naam
+            - id
+            - naam
+        description: |-
+          standaard wordt er gesorteerd op naam
+
+          * `naam` - Naam
+          * `-naam` - Naam (aflopend)
+          * `id` - Id
+          * `-id` - Id (aflopend)
+        explode: false
+        style: form
       - name: page
         required: false
         in: query
@@ -8210,6 +8350,26 @@ paths:
         schema:
           type: string
         description: Naam van het thema.
+      - in: query
+        name: ordering
+        schema:
+          type: array
+          items:
+            type: string
+            enum:
+            - -id
+            - -naam
+            - id
+            - naam
+        description: |-
+          standaard wordt er gesorteerd op -id
+
+          * `naam` - Naam
+          * `-naam` - Naam (aflopend)
+          * `id` - Id
+          * `-id` - Id (aflopend)
+        explode: false
+        style: form
       - name: page
         required: false
         in: query

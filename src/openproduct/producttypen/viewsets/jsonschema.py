@@ -2,6 +2,7 @@ from django.db import transaction
 from django.db.models.deletion import ProtectedError
 from django.utils.translation import gettext_lazy as _
 
+import django_filters
 from drf_spectacular.utils import extend_schema, extend_schema_view
 from rest_framework.exceptions import ValidationError
 from rest_framework.viewsets import ModelViewSet
@@ -13,6 +14,11 @@ from openproduct.utils.filters import FilterSet
 
 
 class JsonSchemaFilterSet(FilterSet):
+    ordering = django_filters.OrderingFilter(
+        fields=("naam", "id"),
+        help_text=_("standaard wordt er gesorteerd op naam"),
+    )
+
     class Meta:
         model = JsonSchema
         fields = {"naam": ["exact", "contains"]}

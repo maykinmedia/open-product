@@ -22,7 +22,7 @@ class ContentLabel(BaseModel):
     class Meta:
         verbose_name = _("Label")
         verbose_name_plural = _("Labels")
-        ordering = ("-id",)
+        ordering = ("naam",)
 
 
 class ContentElementQuerySet(TranslatableQuerySet, OrderedModelQuerySet):

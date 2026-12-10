@@ -30,6 +30,11 @@ class LinkFilterSet(FilterSet):
         help_text=_("De Nederlandse naam van het producttype"),
     )
 
+    ordering = django_filters.OrderingFilter(
+        fields=("naam", "id"),
+        help_text=_("standaard wordt er gesorteerd op -id"),
+    )
+
     class Meta:
         model = Link
         fields = {

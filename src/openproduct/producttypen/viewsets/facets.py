@@ -1,5 +1,6 @@
 from django.utils.translation import gettext_lazy as _
 
+import django_filters
 from django_filters import rest_framework as filters
 from drf_spectacular.utils import extend_schema, extend_schema_view
 from rest_framework.viewsets import ModelViewSet
@@ -24,6 +25,11 @@ class FacetTypeFilterSet(filters.FilterSet):
             "Filter facettypen op basis van de actieve status van een facetwaarde."
         ),
         distinct=True,
+    )
+
+    ordering = django_filters.OrderingFilter(
+        fields=("naam", "id"),
+        help_text=_("standaard wordt er gesorteerd op naam"),
     )
 
     class Meta:
