@@ -74,21 +74,41 @@ Celery workers
 The Celery Worker service is responsible for picking up and executing background tasks
 scheduled by the web service or Celery beat.
 
-The worker periodically touches a heartbeat file that indicates it is available and
-still healthy. If the worker becomes unhealthy, the heartbeat file is no longer updated
-and the check fails. The worker liveness can be checked with the script included in the
-image:
+The worker creates and updates an event loop liveness file at
+``/app/tmp/celery_worker_event_loop.live``, which is touched every minute. Additionally,
+when the worker is ready to accept tasks, it creates the
+``/app/tmp/celery_worker.ready`` file and removes it when the worker shuts down.
+
+The worker liveness can be checked with the ``maykin-common`` CLI:
 
 .. code-block:: bash
 
-    python /app/bin/check_celery_worker_liveness.py
+    maykin-common worker-health-check \
+        --broker redis://redis:6379/1 \
+        --liveness-file /app/tmp/celery_worker_event_loop.live \
+        --worker-name celery@docker
 
-The script exits with exit code ``0`` when the worker is healthy and a non-zero exit code
-otherwise.
+.. caution:: Adapt the ``--broker`` and ``--worker-name`` options to your environment.
 
-.. tip:: The maximum allowed delta between heartbeats can be configured with the
-   ``MAX_WORKER_LIVENESS_DELTA`` environment variable, in seconds. It defaults to ``60``
-   (one minute). Make sure the probe interval is smaller than this value.
+    * ``--broker`` must match the value of the ``CELERY_BROKER_URL``
+      :ref:`setting <installation_env_config>`.
+    * ``--worker-name`` should not be necessary as it is taken from the
+      ``CELERY_WORKER_NAME`` envvar if set, and otherwise falls back to
+      ``celery@<hostname>``, where the hostname of the container is used.
+
+      If pings are failing, you may need to provide the worker name(s) explicitly.
+
+.. tip:: You can also use the health checks for readiness in rolling deployments on
+   Kubernetes, so that old pods are only stopped when the new versions are confirmed to
+   be ready.
+
+   .. code-block:: bash
+
+       maykin-common worker-health-check \
+        --skip-ping \
+        --skip-event-loop-liveness \
+        --no-skip-readiness \
+        --readiness-file /app/tmp/celery_worker.ready
 
 Celery flower
 -------------
