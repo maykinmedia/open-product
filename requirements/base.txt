@@ -2,6 +2,8 @@
 #    ./bin/compile_dependencies.sh
 amqp==5.3.1
     # via kombu
+annotated-doc==0.0.7
+    # via typer
 annotated-types==0.7.0
     # via pydantic
 ape-pie==0.2.0
@@ -85,6 +87,7 @@ django==5.2.19
     #   django-csp
     #   django-filter
     #   django-formtools
+    #   django-health-check
     #   django-jsonform
     #   django-log-outgoing-requests
     #   django-markup
@@ -148,6 +151,8 @@ django-filter==24.3
     #   open-api-framework
 django-formtools==2.5.1
     # via django-two-factor-auth
+django-health-check==4.8.0
+    # via maykin-common
 django-ipware==7.0.1
     # via django-structlog
 django-jsonform==2.23.1
@@ -234,6 +239,8 @@ djangorestframework-gis==1.3.0
     # via open-api-framework
 djangorestframework-inclusions==1.2.0
     # via open-api-framework
+dnspython==2.9.2
+    # via django-health-check
 docutils==0.21.2
     # via django-setup-configuration
 drf-nested-routers==0.94.1
@@ -423,6 +430,7 @@ pydantic==2.11.4
     # via
     #   django-setup-configuration
     #   pydantic-settings
+    #   typer
 pydantic-core==2.33.2
     # via pydantic
 pydantic-settings==2.9.1
@@ -476,6 +484,7 @@ requests==2.33.1
     #   ape-pie
     #   commonground-api-common
     #   django-log-outgoing-requests
+    #   maykin-common
     #   mozilla-django-oidc
     #   open-api-framework
     #   opentelemetry-exporter-http-transport
@@ -488,7 +497,9 @@ rfc3986-validator==0.1.1
 rfc3987-syntax==1.1.0
     # via jsonschema
 rich==14.0.0
-    # via django-reversion-compare
+    # via
+    #   django-reversion-compare
+    #   typer
 rpds-py==2026.5.1
     # via
     #   jsonschema
@@ -503,6 +514,8 @@ sentry-sdk==2.19.0
     # via
     #   commonground-api-common
     #   open-api-framework
+shellingham==1.5.4
+    # via typer
 six==1.16.0
     # via
     #   furl
@@ -520,6 +533,8 @@ structlog==25.4.0
     #   open-api-framework
 tornado==6.6
     # via flower
+typer==0.29.3
+    # via maykin-common
 typing-extensions==4.12.2
     # via
     #   django-log-outgoing-requests

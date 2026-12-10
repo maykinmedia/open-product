@@ -53,6 +53,7 @@ Guides
    provision_superuser
    config/index
    observability/index
+   health_checks
    updating
 
 Reference

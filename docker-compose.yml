@@ -51,6 +51,12 @@ services:
       _OTEL_ENABLE_CONTAINER_RESOURCE_DETECTOR: true
     ports:
       - 8000:8000
+    healthcheck:
+      test: ["CMD", "maykin-common", "health-check"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
     depends_on:
       db:
         condition: service_started
@@ -84,8 +90,16 @@ services:
     environment: *web_env
     command: /celery_worker.sh
     healthcheck:
-      test: [ "CMD", "python", "/app/bin/check_celery_worker_liveness.py" ]
-      interval: 30s
+      test: [
+        "CMD",
+        "maykin-common",
+        "worker-health-check",
+        "--liveness-file=/app/tmp/celery_worker_event_loop.live",
+        "--max-age=70",
+        "--broker=redis://redis:6379/1",
+        "--worker-name=celery@docker",
+      ]
+      interval: 60s
       timeout: 5s
       retries: 3
       start_period: 10s

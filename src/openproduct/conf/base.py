@@ -3,6 +3,7 @@ import os
 from django.utils.translation import gettext_lazy as _
 
 from celery.schedules import crontab
+from maykin_common.health_checks import default_health_check_apps
 
 os.environ["_USE_STRUCTLOG"] = "True"
 from maykin_common.branding import ProductDefinition
@@ -18,6 +19,9 @@ TIME_ZONE = "Europe/Amsterdam"  # note: this *may* affect the output of DRF date
 
 INSTALLED_APPS += [
     "maykin_common",
+    # health check + plugins
+    *default_health_check_apps,
+    "maykin_common.health_checks.celery",
     "capture_tag",
     # 'django.contrib.admindocs',
     # 'django.contrib.humanize',
@@ -106,6 +110,15 @@ CELERY_RESULT_EXPIRES = config(
         group="Celery",
     ),
 )
+
+#
+# MAYKIN-COMMON health checks
+#
+MKN_HEALTH_CHECKS_BEAT_LIVENESS_FILE = BASE_DIR / "tmp" / "celery_beat.live"
+MKN_HEALTH_CHECKS_WORKER_EVENT_LOOP_LIVENESS_FILE = (
+    BASE_DIR / "tmp" / "celery_worker_event_loop.live"
+)
+MKN_HEALTH_CHECKS_WORKER_READINESS_FILE = BASE_DIR / "tmp" / "celery_worker.ready"
 
 #
 # Custom settings
