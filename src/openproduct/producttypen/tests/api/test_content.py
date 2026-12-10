@@ -269,7 +269,7 @@ class TestContentLabel(BaseApiTestCase):
         response = self.client.get(self.path)
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(response.data["count"], 2)
+        self.assertEqual(len(response.data), 2)
         expected_data = [
             {
                 "naam": label1.naam,
@@ -278,4 +278,4 @@ class TestContentLabel(BaseApiTestCase):
                 "naam": label2.naam,
             },
         ]
-        self.assertCountEqual(response.data["results"], expected_data)
+        self.assertCountEqual(response.data, expected_data)

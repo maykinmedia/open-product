@@ -49,6 +49,7 @@ class JsonSchemaViewSet(AuditTrailViewSetMixin, ModelViewSet):
     queryset = JsonSchema.objects.all()
     serializer_class = JsonSchemaSerializer
     filterset_class = JsonSchemaFilterSet
+    pagination_class = None
 
     def destroy(self, request, *args, **kwargs):
         try:

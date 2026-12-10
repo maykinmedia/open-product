@@ -70,3 +70,4 @@ class FacetTypeViewSet(AuditTrailViewSetMixin, ModelViewSet):
     serializer_class = FacetTypeSerializer
     lookup_field = "uuid"
     filterset_class = FacetTypeFilterSet
+    pagination_class = None

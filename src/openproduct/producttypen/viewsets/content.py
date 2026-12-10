@@ -159,3 +159,4 @@ class ContentLabelViewSet(mixins.ListModelMixin, GenericViewSet):
     serializer_class = ContentLabelSerializer
     lookup_field = "uuid"
     filterset_class = ContentLabelFilterSet
+    pagination_class = None
