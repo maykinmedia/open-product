@@ -51,9 +51,9 @@ from .prijs import NestedPrijsSerializer
 from .proces import NestedProcesSerializer, ProcesSerializer
 from .subtype import SubTypeSerializer
 from .validators import (
-    DoelgroepUplValidator,
     PublicatieDateValidator,
     SubTypenValidator,
+    UpnValidator,
 )
 from .verzoektype import NestedVerzoekTypeSerializer, VerzoekTypeSerializer
 from .zaaktype import NestedZaakTypeSerializer, ZaakTypeSerializer
@@ -86,6 +86,7 @@ class NestedThemaSerializer(serializers.ModelSerializer):
             value={
                 "uuid": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
                 "uniforme_product_naam": "parkeervergunning",
+                "overheidsproduct": True,
                 "doelgroep": "burgers",
                 "themas": [
                     {
@@ -283,6 +284,7 @@ class NestedThemaSerializer(serializers.ModelSerializer):
             "producttype request",
             value={
                 "uniforme_product_naam": "aanleunwoning",
+                "overheidsproduct": True,
                 "doelgroep": "burgers",
                 "thema_uuids": ["497f6eca-6276-4993-bfeb-53cbbbba6f08"],
                 "locatie_uuids": ["235de068-a9c5-4eda-b61d-92fd7f09e9dc"],
@@ -351,6 +353,12 @@ class ProductTypeSerializer(TranslatableModelSerializer):
         queryset=UniformeProductNaam.objects.all(),
         required=False,
         allow_null=True,
+    )
+
+    overheidsproduct = serializers.BooleanField(
+        default=True,
+        required=False,
+        help_text=get_help_text("producttypen.ProductType", "overheidsproduct"),
     )
 
     themas = NestedThemaSerializer(many=True, read_only=True)
@@ -517,6 +525,7 @@ class ProductTypeSerializer(TranslatableModelSerializer):
         fields = [
             "uuid",
             "uniforme_product_naam",
+            "overheidsproduct",
             "doelgroep",
             "themas",
             "thema_uuids",
@@ -563,7 +572,7 @@ class ProductTypeSerializer(TranslatableModelSerializer):
                 ]
             ),
             PublicatieDateValidator(),
-            DoelgroepUplValidator(),
+            UpnValidator(),
             NestedObjectsValidator("subtypen", SubType),
             SubTypenValidator(),
         ]

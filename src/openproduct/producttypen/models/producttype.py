@@ -111,6 +111,17 @@ class ProductType(BasePublishableModel, TranslatableModel):
         null=True,
     )
 
+    overheidsproduct = models.BooleanField(
+        default=True,
+        verbose_name=_("overheidsproduct"),
+        help_text=_(
+            "Geeft aan of het producttype een overheidsproduct is. "
+            "Indien 'True', is een uniforme product naam verplicht; "
+            "indien 'False', mag er geen uniforme product naam worden opgegeven."
+        ),
+        blank=True,
+    )
+
     doelgroep = models.CharField(
         verbose_name=_("doelgroep"),
         max_length=100,
@@ -206,7 +217,7 @@ class ProductType(BasePublishableModel, TranslatableModel):
             self.publicatie_start_datum, self.publicatie_eind_datum
         )
         validate_uniforme_product_naam_constraint(
-            self.uniforme_product_naam, self.doelgroep
+            self.uniforme_product_naam, self.overheidsproduct
         )
 
     @property

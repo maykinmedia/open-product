@@ -153,6 +153,7 @@ custom_settings = {
 ## Opvragen en bewerken van PRODUCTTYPEN.
 
 ### Opmerkingen
+- Een upn moet gezet worden als overheidsproduct `True` is. Bij `False` is een upn niet toegestaan.
 - Bij het aanmaken en wijzigen van een producttype kan bij `thema_uuids`, `locatie_uuids` & `facetwaarden_uuids` een lijst met uuids worden meegegeven.
     - `thema_uuids` moet minimaal 1 uuid bevatten.
     - `facetwaarden_uuids` moet een waarde bevatten van elk facettype dat `verplicht` is.

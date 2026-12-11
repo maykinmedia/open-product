@@ -144,6 +144,7 @@ class ProductTypeAdmin(
         "toegestane_statussen",
         "doelgroep",
         "uniforme_product_naam",
+        "overheidsproduct",
         "publicatie_start_datum",
         "publicatie_eind_datum",
         "samenvatting",

@@ -13,7 +13,7 @@ from openproduct.producttypen.schemas import API_SCHEMA, DMN_SCHEMA, FORM_SCHEMA
 from openproduct.utils.validators import CustomRegexValidator
 
 from .dmn_config import DmnConfig
-from .enums import ActieTypeChoices, DoelgroepChoices
+from .enums import ActieTypeChoices
 
 
 def check_meervoudig_facettype(facet_type, meervoudig_toegestaan):
@@ -269,15 +269,12 @@ def validate_publicatie_dates(publicatie_start_datum, publicatie_eind_datum):
         )
 
 
-def validate_uniforme_product_naam_constraint(upl, doelgroep: DoelgroepChoices):
-    if not upl and doelgroep in (
-        DoelgroepChoices.BURGERS,
-        DoelgroepChoices.BEDRIJVEN_EN_INSTELLINGEN,
-    ):
+def validate_uniforme_product_naam_constraint(upn, overheidsproduct):
+    if bool(upn) != overheidsproduct:
         raise ValidationError(
             {
-                "doelgroep": _(
-                    "Bij de doelgroep `Burgers` of `Bedrijven en instellingen` is een uniforme product naam verplicht."
+                "uniforme_product_naam": _(
+                    "Een uniforme product naam is alleen toegestaan (en verplicht) als overheidsproduct 'True' is"
                 )
             }
         )

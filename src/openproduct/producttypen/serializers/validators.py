@@ -167,18 +167,20 @@ class PublicatieDateValidator:
             raise serializers.ValidationError(e.message_dict)
 
 
-class DoelgroepUplValidator:
+class UpnValidator:
     requires_context = True
 
     def __call__(self, value, serializer):
-        upl = get_from_serializer_data_or_instance(
+        upn = get_from_serializer_data_or_instance(
             "uniforme_product_naam", value, serializer
         )
 
-        doelgroep = get_from_serializer_data_or_instance("doelgroep", value, serializer)
+        overheidsproduct = get_from_serializer_data_or_instance(
+            "overheidsproduct", value, serializer
+        )
 
         try:
-            validate_uniforme_product_naam_constraint(upl, doelgroep)
+            validate_uniforme_product_naam_constraint(upn, overheidsproduct)
         except ValidationError as e:
             raise serializers.ValidationError(e.message_dict)
 

@@ -160,6 +160,7 @@ class TestProducttypeViewSet(BaseApiTestCase):
             "interne_opmerkingen": producttype.interne_opmerkingen,
             "taal": "nl",
             "uniforme_product_naam": producttype.uniforme_product_naam.naam,
+            "overheidsproduct": True,
             "subtypen": [],
             "doelgroep": "burgers",
             "toegestane_statussen": [],
@@ -572,7 +573,7 @@ class TestProducttypeViewSet(BaseApiTestCase):
         }
         response = self.client.post(self.path, data)
 
-        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.json())
         self.assertEqual(ProductType.objects.count(), 1)
 
         producttype = ProductType.objects.first()
@@ -586,6 +587,7 @@ class TestProducttypeViewSet(BaseApiTestCase):
             "interne_opmerkingen": producttype.interne_opmerkingen,
             "taal": "nl",
             "uniforme_product_naam": producttype.uniforme_product_naam.naam,
+            "overheidsproduct": True,
             "subtypen": [],
             "doelgroep": "burgers",
             "verbruiksobject_schema": {
@@ -763,59 +765,59 @@ class TestProducttypeViewSet(BaseApiTestCase):
             self.assertEqual(response.status_code, status.HTTP_201_CREATED)
             self.assertEqual(response.data["gepubliceerd"], False)
 
-    def test_create_producttype_with_doelgroep_and_upl(self):
-        for doelgroep in (
-            DoelgroepChoices.BURGERS,
-            DoelgroepChoices.BEDRIJVEN_EN_INSTELLINGEN,
-        ):
-            with self.subTest(f"{doelgroep} no upl"):
-                response = self.client.post(
-                    self.path,
-                    self.data
-                    | {
-                        "uniforme_product_naam": None,
-                        "doelgroep": doelgroep,
-                    },
-                )
-                self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
-            with self.subTest(f"{doelgroep} with upl"):
-                response = self.client.post(
-                    self.path,
-                    self.data
-                    | {
-                        "code": str(doelgroep).replace("_", "-").upper(),
-                        "uniforme_product_naam": self.upn.naam,
-                        "doelgroep": doelgroep,
-                    },
-                )
-                self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+    def test_create_producttype_with_upn_and_overheidsproduct(self):
+        error_reason = _(
+            "Een uniforme product naam is alleen toegestaan (en verplicht) als overheidsproduct 'True' is"
+        )
 
-        for doelgroep in (
-            DoelgroepChoices.SAMENWERKINGSPARTNERS,
-            DoelgroepChoices.INTERNE_ORGANISATIE,
-        ):
-            with self.subTest(f"{doelgroep} no upl"):
-                response = self.client.post(
-                    self.path,
-                    self.data
-                    | {
-                        "code": str(doelgroep).replace("_", "-").upper(),
-                        "uniforme_product_naam": None,
-                        "doelgroep": doelgroep,
-                    },
-                )
-                self.assertEqual(response.status_code, status.HTTP_201_CREATED)
-            with self.subTest(f"{doelgroep} with upl"):
-                response = self.client.post(
-                    self.path,
-                    self.data
-                    | {
-                        "code": str(doelgroep).replace("_", "-").upper() + "A",
-                        "uniforme_product_naam": self.upn.naam,
-                        "doelgroep": doelgroep,
-                    },
-                )
-                self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        with self.subTest("overheidsproduct without upn"):
+            response = self.client.post(
+                self.path,
+                self.data | {"uniforme_product_naam": None, "overheidsproduct": True},
+            )
+            self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+            error = get_validation_errors(response, "uniforme_product_naam")
+            self.assertEqual(error["reason"], error_reason)
+
+        with self.subTest("overheidsproduct with upn"):
+            response = self.client.post(
+                self.path,
+                self.data | {"code": "PT-1", "overheidsproduct": True},
+            )
+            self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+
+        with self.subTest("no overheidsproduct without upn"):
+            response = self.client.post(
+                self.path,
+                self.data
+                | {
+                    "code": "PT-2",
+                    "uniforme_product_naam": None,
+                    "overheidsproduct": False,
+                },
+            )
+            self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+
+        with self.subTest("no overheidsproduct with upn"):
+            response = self.client.post(
+                self.path,
+                self.data | {"overheidsproduct": False},
+            )
+            self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+            error = get_validation_errors(response, "uniforme_product_naam")
+            self.assertEqual(error["reason"], error_reason)
+
+        with self.subTest("overheidsproduct defaults to True"):
+            response = self.client.post(self.path, self.data | {"code": "PT-3"})
+            self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+            self.assertEqual(response.data["overheidsproduct"], True)
+
+            response = self.client.post(
+                self.path, self.data | {"uniforme_product_naam": None}
+            )
+            self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+            error = get_validation_errors(response, "uniforme_product_naam")
+            self.assertEqual(error["reason"], error_reason)
 
     def test_create_producttype_with_subtypen(self):
         data = self.data | {"subtypen": [{"naam": "spoed"}, {"naam": "regulier"}]}
@@ -2250,6 +2252,7 @@ class TestProducttypeViewSet(BaseApiTestCase):
                 "interne_opmerkingen": producttype1.interne_opmerkingen,
                 "taal": "nl",
                 "uniforme_product_naam": producttype1.uniforme_product_naam.naam,
+                "overheidsproduct": True,
                 "subtypen": [],
                 "doelgroep": "burgers",
                 "toegestane_statussen": [],
@@ -2295,6 +2298,7 @@ class TestProducttypeViewSet(BaseApiTestCase):
                 "interne_opmerkingen": producttype2.interne_opmerkingen,
                 "taal": "nl",
                 "uniforme_product_naam": producttype2.uniforme_product_naam.naam,
+                "overheidsproduct": True,
                 "subtypen": [],
                 "doelgroep": "burgers",
                 "toegestane_statussen": [],
@@ -2351,6 +2355,7 @@ class TestProducttypeViewSet(BaseApiTestCase):
             "interne_opmerkingen": producttype.interne_opmerkingen,
             "taal": "nl",
             "uniforme_product_naam": producttype.uniforme_product_naam.naam,
+            "overheidsproduct": True,
             "subtypen": [],
             "doelgroep": "burgers",
             "toegestane_statussen": [],
