@@ -9944,6 +9944,7 @@ components:
         uniforme_product_naam:
           type: string
           description: Uniforme product naam
+          nullable: true
         toegestane_statussen:
           type: array
           items:
@@ -9986,7 +9987,6 @@ components:
       - gepubliceerd
       - naam
       - taal
-      - uniforme_product_naam
       - update_datum
       - uuid
     NestedProductTypeContact:
@@ -10116,6 +10116,7 @@ components:
           type: string
           minLength: 1
           description: Uniforme product naam
+          nullable: true
         toegestane_statussen:
           type: array
           items:
@@ -10137,7 +10138,6 @@ components:
       required:
       - code
       - naam
-      - uniforme_product_naam
     NestedThema:
       type: object
       properties:
