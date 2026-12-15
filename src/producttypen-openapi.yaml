@@ -2010,6 +2010,24 @@ paths:
         schema:
           type: string
         description: De inhoud van het content element
+      - in: query
+        name: exclude_labels
+        schema:
+          type: array
+          items:
+            type: string
+        description: De labels van dit content element
+        explode: false
+        style: form
+      - in: query
+        name: labels
+        schema:
+          type: array
+          items:
+            type: string
+        description: De labels van dit content element
+        explode: false
+        style: form
       - name: page
         required: false
         in: query
@@ -9179,6 +9197,10 @@ components:
           type: string
           format: uuid
           readOnly: true
+        titel:
+          type: string
+          description: De titel van dit content element
+          maxLength: 300
         content:
           type: string
           description: De content van dit content element
@@ -9210,6 +9232,10 @@ components:
       type: object
       description: Serializer that saves :class:`TranslatedFieldsField` automatically.
       properties:
+        titel:
+          type: string
+          description: De titel van dit content element
+          maxLength: 300
         content:
           type: string
           minLength: 1
@@ -10736,6 +10762,10 @@ components:
       type: object
       description: Serializer that saves :class:`TranslatedFieldsField` automatically.
       properties:
+        titel:
+          type: string
+          description: De titel van dit content element
+          maxLength: 300
         content:
           type: string
           minLength: 1

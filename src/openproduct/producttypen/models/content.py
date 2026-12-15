@@ -62,6 +62,13 @@ class ContentElement(TranslatableModel, OrderedModel, BaseModel):
         help_text=_("Het thema of subthema van dit content element"),
     )
 
+    titel = models.CharField(
+        _("titel"),
+        max_length=300,
+        blank=True,
+        help_text=_("De titel van dit content element"),
+    )
+
     content = TranslatedField()
 
     aanvullende_informatie = TranslatedField()
