@@ -15,7 +15,7 @@ from openproduct.producttypen.serializers.content import (
     ContentElementTranslationSerializer,
     ContentLabelSerializer,
 )
-from openproduct.utils.filters import FilterSet, TranslationFilter
+from openproduct.utils.filters import CharInFilter, FilterSet, TranslationFilter
 from openproduct.utils.views import TranslatableViewSetMixin
 
 
@@ -37,6 +37,18 @@ class ContentElementFilterSet(FilterSet):
         lookup_expr="exact",
         distinct=True,
         help_text=get_help_text("producttypen.thema", "naam"),
+    )
+
+    labels = CharInFilter(
+        field_name="labels__naam",
+        help_text=get_help_text("producttypen.ContentElement", "labels"),
+        distinct=True,
+    )
+
+    exclude_labels = CharInFilter(
+        field_name="labels__naam",
+        exclude=True,
+        help_text=get_help_text("producttypen.ContentElement", "labels"),
     )
 
     class Meta:
