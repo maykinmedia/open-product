@@ -2831,19 +2831,6 @@ paths:
           * `-id` - Id (aflopend)
         explode: false
         style: form
-      - name: page
-        required: false
-        in: query
-        description: Een pagina binnen de gepagineerde set resultaten.
-        schema:
-          type: integer
-      - name: page_size
-        required: false
-        in: query
-        description: 'Het aantal resultaten terug te geven per pagina. (default: 100,
-          maximum: 500).'
-        schema:
-          type: integer
       tags:
       - contentlabels
       security:
@@ -2860,7 +2847,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PaginatedContentLabelList'
+                type: array
+                items:
+                  $ref: '#/components/schemas/ContentLabel'
           description: ''
         '400':
           headers:
@@ -10612,29 +10601,6 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/ContentElement'
-    PaginatedContentLabelList:
-      type: object
-      required:
-      - count
-      - results
-      properties:
-        count:
-          type: integer
-          example: 123
-        next:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?page=4
-        previous:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?page=2
-        results:
-          type: array
-          items:
-            $ref: '#/components/schemas/ContentLabel'
     PaginatedFacetTypeList:
       type: object
       required:

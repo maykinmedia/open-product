@@ -6,7 +6,7 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('producttypen', '0028_alter_jsonschema_naam_alter_producttype_code'),
+        ('producttypen', '0030_alter_prijs_actief_vanaf'),
     ]
 
     operations = [
