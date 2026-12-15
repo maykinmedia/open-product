@@ -43,6 +43,7 @@ from openproduct.producttypen.serializers.producttype import (
 )
 from openproduct.utils.filters import (
     CharArrayFilter,
+    CharInFilter,
     ChoiceArrayFilter,
     FilterSet,
     ManyCharFilter,
@@ -261,16 +262,14 @@ class ProductTypeFilterSet(FilterSet):
 
 
 class ContentFilterSet(FilterSet):
-    labels = django_filters.BaseInFilter(
+    labels = CharInFilter(
         field_name="labels__naam",
-        lookup_expr="in",
         help_text=get_help_text("producttypen.ContentElement", "labels"),
         distinct=True,
     )
 
-    exclude_labels = django_filters.BaseInFilter(
+    exclude_labels = CharInFilter(
         field_name="labels__naam",
-        lookup_expr="in",
         exclude=True,
         help_text=get_help_text("producttypen.ContentElement", "labels"),
     )
