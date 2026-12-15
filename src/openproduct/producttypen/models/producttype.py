@@ -21,7 +21,6 @@ from .upn import UniformeProductNaam
 from .validators import (
     validate_producttype_code,
     validate_publicatie_dates,
-    validate_uniforme_product_naam_constraint,
 )
 
 
@@ -204,9 +203,6 @@ class ProductType(BasePublishableModel, TranslatableModel):
     def clean(self):
         validate_publicatie_dates(
             self.publicatie_start_datum, self.publicatie_eind_datum
-        )
-        validate_uniforme_product_naam_constraint(
-            self.uniforme_product_naam, self.doelgroep
         )
 
     @property

@@ -763,60 +763,6 @@ class TestProducttypeViewSet(BaseApiTestCase):
             self.assertEqual(response.status_code, status.HTTP_201_CREATED)
             self.assertEqual(response.data["gepubliceerd"], False)
 
-    def test_create_producttype_with_doelgroep_and_upl(self):
-        for doelgroep in (
-            DoelgroepChoices.BURGERS,
-            DoelgroepChoices.BEDRIJVEN_EN_INSTELLINGEN,
-        ):
-            with self.subTest(f"{doelgroep} no upl"):
-                response = self.client.post(
-                    self.path,
-                    self.data
-                    | {
-                        "uniforme_product_naam": None,
-                        "doelgroep": doelgroep,
-                    },
-                )
-                self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
-            with self.subTest(f"{doelgroep} with upl"):
-                response = self.client.post(
-                    self.path,
-                    self.data
-                    | {
-                        "code": str(doelgroep).replace("_", "-").upper(),
-                        "uniforme_product_naam": self.upn.naam,
-                        "doelgroep": doelgroep,
-                    },
-                )
-                self.assertEqual(response.status_code, status.HTTP_201_CREATED)
-
-        for doelgroep in (
-            DoelgroepChoices.SAMENWERKINGSPARTNERS,
-            DoelgroepChoices.INTERNE_ORGANISATIE,
-        ):
-            with self.subTest(f"{doelgroep} no upl"):
-                response = self.client.post(
-                    self.path,
-                    self.data
-                    | {
-                        "code": str(doelgroep).replace("_", "-").upper(),
-                        "uniforme_product_naam": None,
-                        "doelgroep": doelgroep,
-                    },
-                )
-                self.assertEqual(response.status_code, status.HTTP_201_CREATED)
-            with self.subTest(f"{doelgroep} with upl"):
-                response = self.client.post(
-                    self.path,
-                    self.data
-                    | {
-                        "code": str(doelgroep).replace("_", "-").upper() + "A",
-                        "uniforme_product_naam": self.upn.naam,
-                        "doelgroep": doelgroep,
-                    },
-                )
-                self.assertEqual(response.status_code, status.HTTP_201_CREATED)
-
     def test_create_producttype_with_subtypen(self):
         data = self.data | {"subtypen": [{"naam": "spoed"}, {"naam": "regulier"}]}
         response = self.client.post(self.path, data)

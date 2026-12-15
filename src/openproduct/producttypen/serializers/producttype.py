@@ -51,7 +51,6 @@ from .prijs import NestedPrijsSerializer
 from .proces import NestedProcesSerializer, ProcesSerializer
 from .subtype import SubTypeSerializer
 from .validators import (
-    DoelgroepUplValidator,
     PublicatieDateValidator,
     SubTypenValidator,
 )
@@ -563,7 +562,6 @@ class ProductTypeSerializer(TranslatableModelSerializer):
                 ]
             ),
             PublicatieDateValidator(),
-            DoelgroepUplValidator(),
             NestedObjectsValidator("subtypen", SubType),
             SubTypenValidator(),
         ]
