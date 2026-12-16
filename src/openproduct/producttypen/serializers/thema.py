@@ -19,7 +19,10 @@ from .validators import ThemaGepubliceerdStateValidator, ThemaReferenceValidator
 
 class NestedProductTypeSerializer(serializers.ModelSerializer):
     uniforme_product_naam = serializers.SlugRelatedField(
-        slug_field="naam", queryset=UniformeProductNaam.objects.all()
+        slug_field="naam",
+        queryset=UniformeProductNaam.objects.all(),
+        required=False,
+        allow_null=True,
     )
 
     gepubliceerd = serializers.SerializerMethodField(

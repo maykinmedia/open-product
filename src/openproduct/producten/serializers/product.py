@@ -39,7 +39,10 @@ from openproduct.utils.serializers import (
 
 class NestedProductTypeSerializer(serializers.ModelSerializer):
     uniforme_product_naam = serializers.SlugRelatedField(
-        slug_field="naam", queryset=UniformeProductNaam.objects.all()
+        slug_field="naam",
+        queryset=UniformeProductNaam.objects.all(),
+        required=False,
+        allow_null=True,
     )
 
     themas = NestedThemaSerializer(many=True)
