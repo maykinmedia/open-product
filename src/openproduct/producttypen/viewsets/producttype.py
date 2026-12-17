@@ -43,7 +43,6 @@ from openproduct.producttypen.serializers.producttype import (
 )
 from openproduct.utils.filters import (
     CharArrayFilter,
-    CharInFilter,
     ChoiceArrayFilter,
     FilterSet,
     ManyCharFilter,
@@ -262,13 +261,13 @@ class ProductTypeFilterSet(FilterSet):
 
 
 class ContentFilterSet(FilterSet):
-    labels = CharInFilter(
+    labels = CharArrayFilter(
         field_name="labels__naam",
         help_text=get_help_text("producttypen.ContentElement", "labels"),
         distinct=True,
     )
 
-    exclude_labels = CharInFilter(
+    exclude_labels = CharArrayFilter(
         field_name="labels__naam",
         exclude=True,
         help_text=get_help_text("producttypen.ContentElement", "labels"),

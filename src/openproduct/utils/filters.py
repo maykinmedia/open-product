@@ -46,10 +46,6 @@ class UUIDFInFilter(django_filters.BaseInFilter, django_filters.UUIDFilter):
     pass
 
 
-class CharInFilter(django_filters.BaseInFilter, django_filters.CharFilter):
-    pass
-
-
 class ManyWidget(forms.Widget):
     def value_from_datadict(self, data, files, name):
         if name not in data:
