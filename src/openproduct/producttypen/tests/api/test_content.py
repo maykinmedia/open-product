@@ -58,6 +58,7 @@ class TestContentElement(BaseApiTestCase):
         response.data.pop("uuid")
         expected_data = {
             "labels": [self.label.naam],
+            "titel": "",
             "content": "Voorwaarden",
             "aanvullende_informatie": "",
             "producttype_uuid": self.producttype.uuid,
@@ -85,6 +86,7 @@ class TestContentElement(BaseApiTestCase):
         response.data.pop("uuid")
         expected_data = {
             "labels": [self.label.naam],
+            "titel": "",
             "content": "Voorwaarden",
             "aanvullende_informatie": "",
             "producttype_uuid": None,
@@ -144,6 +146,7 @@ class TestContentElement(BaseApiTestCase):
 
         expected_data = {
             "uuid": str(self.content_element.uuid),
+            "titel": "",
             "content": self.content_element.content,
             "aanvullende_informatie": "",
             "labels": [

@@ -119,6 +119,7 @@ class ContentElementSerializer(TranslatableModelSerializer):
         model = ContentElement
         fields = (
             "uuid",
+            "titel",
             "content",
             "aanvullende_informatie",
             "labels",

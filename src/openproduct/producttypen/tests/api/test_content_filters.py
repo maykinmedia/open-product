@@ -6,6 +6,7 @@ from rest_framework import status
 
 from openproduct.producttypen.tests.factories import (
     ContentElementFactory,
+    ContentLabelFactory,
     ProductTypeFactory,
     ThemaFactory,
     ZaakTypeFactory,
@@ -209,3 +210,81 @@ class TestContentFilters(BaseApiTestCase):
             self.assertEqual(
                 response.data["results"][0]["producttype_uuid"], producttype.uuid
             )
+
+    def test_label_filter(self):
+        element_1 = ContentElementFactory.create()
+        element_1.labels.add(ContentLabelFactory.create(naam="openingstijden"))
+        element_1.labels.add(ContentLabelFactory.create(naam="main"))
+
+        element_2 = ContentElementFactory.create()
+        element_2.labels.add(ContentLabelFactory.create(naam="stappenplan"))
+
+        with self.subTest("single label filter"):
+            response = self.client.get(self.path, {"labels": "openingstijden"})
+
+            self.assertEqual(response.status_code, status.HTTP_200_OK)
+            self.assertEqual(response.data["count"], 1)
+            self.assertEqual(
+                response.data["results"][0]["labels"], ["main", "openingstijden"]
+            )
+
+        with self.subTest("multiple labels same content"):
+            response = self.client.get(self.path, {"labels": "openingstijden,main"})
+
+            self.assertEqual(response.status_code, status.HTTP_200_OK)
+            self.assertEqual(response.data["count"], 1)
+            self.assertEqual(
+                response.data["results"][0]["labels"], ["main", "openingstijden"]
+            )
+
+        with self.subTest("multiple labels different content"):
+            response = self.client.get(
+                self.path, {"labels": "openingstijden,stappenplan"}
+            )
+
+            self.assertEqual(response.status_code, status.HTTP_200_OK)
+            self.assertEqual(response.data["count"], 2)
+
+        with self.subTest("non existing label"):
+            response = self.client.get(self.path, {"labels": "test"})
+
+            self.assertEqual(response.status_code, status.HTTP_200_OK)
+            self.assertEqual(response.data["count"], 0)
+
+    def test_exclude_label_filter(self):
+        element_1 = ContentElementFactory.create()
+        element_1.labels.add(ContentLabelFactory.create(naam="openingstijden"))
+        element_1.labels.add(ContentLabelFactory.create(naam="main"))
+
+        element_2 = ContentElementFactory.create()
+        element_2.labels.add(ContentLabelFactory.create(naam="stappenplan"))
+
+        with self.subTest("single label filter"):
+            response = self.client.get(self.path, {"exclude_labels": "openingstijden"})
+
+            self.assertEqual(response.status_code, status.HTTP_200_OK)
+            self.assertEqual(response.data["count"], 1)
+            self.assertEqual(response.data["results"][0]["labels"], ["stappenplan"])
+
+        with self.subTest("multiple labels same content"):
+            response = self.client.get(
+                self.path, {"exclude_labels": "openingstijden,main"}
+            )
+
+            self.assertEqual(response.status_code, status.HTTP_200_OK)
+            self.assertEqual(response.data["count"], 1)
+            self.assertEqual(response.data["results"][0]["labels"], ["stappenplan"])
+
+        with self.subTest("multiple labels different content"):
+            response = self.client.get(
+                self.path, {"exclude_labels": "openingstijden,stappenplan"}
+            )
+
+            self.assertEqual(response.status_code, status.HTTP_200_OK)
+            self.assertEqual(response.data["count"], 0)
+
+        with self.subTest("non existing label"):
+            response = self.client.get(self.path, {"exclude_labels": "test"})
+
+            self.assertEqual(response.status_code, status.HTTP_200_OK)
+            self.assertEqual(response.data["count"], 2)
