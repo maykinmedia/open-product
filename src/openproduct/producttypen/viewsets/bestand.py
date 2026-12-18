@@ -36,6 +36,11 @@ class BestandFilterSet(FilterSet):
         help_text=_("De Nederlandse naam van het producttype"),
     )
 
+    ordering = django_filters.OrderingFilter(
+        fields=("bestand", "id"),
+        help_text=_("standaard wordt er gesorteerd op -id"),
+    )
+
     class Meta:
         model = Bestand
         fields = {

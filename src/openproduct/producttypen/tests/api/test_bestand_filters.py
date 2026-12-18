@@ -102,3 +102,26 @@ class TestBestandFilters(BaseApiTestCase):
             self.assertEqual(
                 response.data["results"][0]["producttype_uuid"], producttype_uuid
             )
+
+    def test_ordering(self):
+        a = BestandFactory.create(bestand=ContentFile(b"a", "a.txt"))
+        b = BestandFactory.create(bestand=ContentFile(b"b", "b.txt"))
+        c = BestandFactory.create(bestand=ContentFile(b"c", "c.txt"))
+
+        cases = (
+            ("default (-id)", {}, [c, b, a]),
+            ("bestand", {"ordering": "bestand"}, [a, b, c]),
+            ("-bestand", {"ordering": "-bestand"}, [c, b, a]),
+            ("id", {"ordering": "id"}, [a, b, c]),
+            ("-id", {"ordering": "-id"}, [c, b, a]),
+        )
+
+        for name, params, expected in cases:
+            with self.subTest(name):
+                response = self.client.get(self.path, params)
+
+                self.assertEqual(response.status_code, status.HTTP_200_OK)
+                self.assertEqual(
+                    [str(result["uuid"]) for result in response.data["results"]],
+                    [str(obj.uuid) for obj in expected],
+                )

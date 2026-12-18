@@ -288,3 +288,31 @@ class TestContentFilters(BaseApiTestCase):
 
             self.assertEqual(response.status_code, status.HTTP_200_OK)
             self.assertEqual(response.data["count"], 2)
+
+
+class TestContentLabelFilters(BaseApiTestCase):
+    is_superuser = True
+    path = reverse_lazy("contentlabel-list")
+
+    def test_ordering(self):
+        a = ContentLabelFactory.create(naam="a")
+        b = ContentLabelFactory.create(naam="b")
+        c = ContentLabelFactory.create(naam="c")
+
+        cases = (
+            ("default (naam)", {}, [a, b, c]),
+            ("naam", {"ordering": "naam"}, [a, b, c]),
+            ("-naam", {"ordering": "-naam"}, [c, b, a]),
+            ("id", {"ordering": "id"}, [a, b, c]),
+            ("-id", {"ordering": "-id"}, [c, b, a]),
+        )
+
+        for name, params, expected in cases:
+            with self.subTest(name):
+                response = self.client.get(self.path, params)
+
+                self.assertEqual(response.status_code, status.HTTP_200_OK)
+                self.assertEqual(
+                    [result["naam"] for result in response.data],
+                    [obj.naam for obj in expected],
+                )
