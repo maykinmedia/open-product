@@ -183,8 +183,20 @@ class PrijsRegelSerializer(
     ],
 )
 class PrijsSerializer(serializers.ModelSerializer):
-    prijsopties = PrijsOptieSerializer(many=True, required=False)
-    prijsregels = PrijsRegelSerializer(many=True, required=False)
+    prijsopties = PrijsOptieSerializer(
+        many=True,
+        required=False,
+        help_text=_(
+            "De opties van de prijs. Een prijs moet óf `prijsopties` óf `prijsregels` hebben, nooit beide."
+        ),
+    )
+    prijsregels = PrijsRegelSerializer(
+        many=True,
+        required=False,
+        help_text=_(
+            "De regels van de prijs. Een prijs moet óf `prijsregels` óf `prijsopties` hebben, nooit beide."
+        ),
+    )
     producttype_uuid = UUIDRelatedField(
         source="producttype", queryset=ProductType.objects.all()
     )

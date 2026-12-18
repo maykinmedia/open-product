@@ -88,7 +88,7 @@ Per producttype kunnen contentelementen worden aangemaakt. Dit zijn (markdown) c
 Aan een content element kunnen labels worden gelinkt om aan te geven wat het element bevat.
 
 ### Prijs
-Voor producttypen kunnen prijzen worden toegevoegd die op een bepaalde datum ingaan. Een prijs kan één of meerdere opties of één of meerdere regels hebben.
+Voor producttypen kunnen prijzen worden toegevoegd die op een bepaalde datum (vandaag of in de toekomst) ingaan. Een prijs moet óf één of meerdere opties óf één of meerdere regels hebben, nooit beide.
 Opties zijn bedoeld voor producten met bijvoorbeeld alleen een normale & spoed prijs. Prijs regels is bedoeld voor complexere logica en is een link naar een DMN tabel in een externe applicatie.
 
 ### Facettype & Facetwaarde
@@ -214,8 +214,8 @@ Opvragen en bewerken van PRODUCTTYPE CONTENT.
 ## Opvragen en bewerken van PRIJZEN.
 
 ### Opmerkingen
-- Een prijs kan één of meerdere opties of één of meerdere regels hebben.
-- Via `actief_vanaf` kunnen prijswijzigingen van te voren worden aangemaakt.
+- Een prijs heeft óf één of meerdere opties (`prijsopties`) óf één of meerdere regels (`prijsregels`), nooit beide.
+- Via `actief_vanaf` kunnen prijswijzigingen van te voren worden aangemaakt. `actief_vanaf` moet vandaag of later zijn.
 - Een prijs optie bestaat uit een bedrag en een beschrijving en is bedoeld voor simple opties zoals een normale en een spoed prijs.
 - Een prijs regel is voor complexere logica en is een link naar een DMN tabel in een externe applicatie.
 - Via de Open Product beheeromgeving kunnen de urls van verschillende DMN applicaties worden toegevoegd als een DMNCONFIG object.
