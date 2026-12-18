@@ -1,6 +1,6 @@
 {
     "name": "Open Product",
-    "version": "1.10.0",
+    "version": "1.11.0",
     "description": "open-product project",
     "type": "module",
     "main": "src/openproduct/static/bundles/index.js",
