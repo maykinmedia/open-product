@@ -91,7 +91,7 @@ celery==5.6.3
     #   notifications-api-common
 celery-types==0.23.0
     # via -r requirements/type-checking.in
-certifi==2026.10.23
+certifi==2026.11.20
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -167,7 +167,7 @@ diff-match-patch==20241021
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   django-reversion-compare
-django==5.2.19
+django==5.2.20
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -630,7 +630,7 @@ open-api-framework==0.16.0
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
-opentelemetry-api==1.45.2
+opentelemetry-api==1.46.2
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -647,38 +647,38 @@ opentelemetry-api==1.45.2
     #   opentelemetry-instrumentation-wsgi
     #   opentelemetry-sdk
     #   opentelemetry-semantic-conventions
-opentelemetry-exporter-http-transport==0.66b2
+opentelemetry-exporter-http-transport==0.67b2
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   opentelemetry-exporter-otlp-proto-http
-opentelemetry-exporter-otlp==1.45.2
+opentelemetry-exporter-otlp==1.46.2
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
-opentelemetry-exporter-otlp-common==0.66b2
+opentelemetry-exporter-otlp-common==0.67b2
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   opentelemetry-exporter-otlp-proto-grpc
     #   opentelemetry-exporter-otlp-proto-http
-opentelemetry-exporter-otlp-proto-common==1.45.2
+opentelemetry-exporter-otlp-proto-common==1.46.2
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   opentelemetry-exporter-otlp-proto-grpc
     #   opentelemetry-exporter-otlp-proto-http
-opentelemetry-exporter-otlp-proto-grpc==1.45.2
+opentelemetry-exporter-otlp-proto-grpc==1.46.2
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   opentelemetry-exporter-otlp
-opentelemetry-exporter-otlp-proto-http==1.45.2
+opentelemetry-exporter-otlp-proto-http==1.46.2
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   opentelemetry-exporter-otlp
-opentelemetry-instrumentation==0.66b2
+opentelemetry-instrumentation==0.67b2
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -689,48 +689,48 @@ opentelemetry-instrumentation==0.66b2
     #   opentelemetry-instrumentation-redis
     #   opentelemetry-instrumentation-requests
     #   opentelemetry-instrumentation-wsgi
-opentelemetry-instrumentation-celery==0.66b2
+opentelemetry-instrumentation-celery==0.67b2
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
-opentelemetry-instrumentation-dbapi==0.66b2
+opentelemetry-instrumentation-dbapi==0.67b2
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   opentelemetry-instrumentation-psycopg
-opentelemetry-instrumentation-django==0.66b2
+opentelemetry-instrumentation-django==0.67b2
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
-opentelemetry-instrumentation-psycopg==0.66b2
+opentelemetry-instrumentation-psycopg==0.67b2
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
-opentelemetry-instrumentation-redis==0.66b2
+opentelemetry-instrumentation-redis==0.67b2
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
-opentelemetry-instrumentation-requests==0.66b2
+opentelemetry-instrumentation-requests==0.67b2
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
-opentelemetry-instrumentation-wsgi==0.66b2
+opentelemetry-instrumentation-wsgi==0.67b2
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   opentelemetry-instrumentation-django
-opentelemetry-proto==1.45.2
+opentelemetry-proto==1.46.2
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   opentelemetry-exporter-otlp-proto-common
     #   opentelemetry-exporter-otlp-proto-grpc
     #   opentelemetry-exporter-otlp-proto-http
-opentelemetry-resource-detector-containerid==0.59b0
+opentelemetry-resource-detector-containerid==0.67b1
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
-opentelemetry-sdk==1.45.2
+opentelemetry-sdk==1.46.2
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -738,7 +738,7 @@ opentelemetry-sdk==1.45.2
     #   opentelemetry-exporter-otlp-proto-grpc
     #   opentelemetry-exporter-otlp-proto-http
     #   opentelemetry-resource-detector-containerid
-opentelemetry-semantic-conventions==0.66b2
+opentelemetry-semantic-conventions==0.67b2
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -750,7 +750,7 @@ opentelemetry-semantic-conventions==0.66b2
     #   opentelemetry-instrumentation-requests
     #   opentelemetry-instrumentation-wsgi
     #   opentelemetry-sdk
-opentelemetry-util-http==0.66b2
+opentelemetry-util-http==0.67b2
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -767,7 +767,7 @@ oyaml==1.0
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   commonground-api-common
-packaging==25.0
+packaging==26.4
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -1015,7 +1015,7 @@ snowballstemmer==2.2.0
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   sphinx
-soupsieve==2.9.2
+soupsieve==4.1.5
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -1087,7 +1087,7 @@ tblib==3.0.0
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
-tornado==6.6
+tornado==6.6.2
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt

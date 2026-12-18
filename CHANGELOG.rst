@@ -1,14 +1,63 @@
 Changelog
 =========
 
-1.11.0 (Unreleased)
+1.11.0 (18-12-2026)
 -------------------
+
+**New features**
+
+    * [:open-product:`408`] Add ``ordering`` query parameter to the producttype viewsets
+    * [:open-product:`417`] Add label filters to the content elements endpoint
+    * [:open-product:`420`] Add ``titel`` to content elements
+    * [:open-product:`406`] Support the maykin-common health-check CLI and endpoints in the docker image
+
+**API changes**
+
+    * Producten and Producttypen API versions updated to 1.9.0
+    * [:open-product:`408`] The content labels list endpoint is no longer paginated
+
+**Bugfixes**
+
+    * [:open-product:`381`] Fix API spec discrepancies (``hoofd_thema`` is nullable,
+      ``/producttypen/{uuid}/content`` is not paginated)
+    * [:open-product:`413`] Fix API documentation of ``Thema.producttypen.uniforme_product_naam``
+    * [:open-product:`409`] Remove the UPN doelgroep validation
+
+**Documentation**
+
+    * [:open-product:`414`] Document that ``producttype.code`` must be unique
+    * [:open-product:`410`] Document that the ``actief_vanaf`` field of a price must be today or later
 
 **Project maintenance**
 
-* [:open-api-framework:`236`] Upgrade postgres support in CI
-    * Drop support for postgres 14 (EOL)
-    * Add support for postgres 18
+    * [:open-api-framework:`236`] Upgrade postgres support in CI
+
+        * Drop support for postgres 14 (EOL)
+        * Add support for postgres 18
+
+    * [:open-api-framework:`237`] Rely on structlog machinery from maykin-common
+    * [:open-product:`401`] Model the audit log actor as one typed parameter
+    * [:open-product:`327`] Port typed createinitialsuperuser and extend pyright checks
+    * [:open-product:`402`] Rebuild the Open Product SIM diagram
+    * [:open-product:`424`] Use ``CharArrayFilter`` instead of ``BaseInFilter``
+    * [:open-product:`391`] Fix Docker Hub description CI job
+
+    * Upgrade dependencies
+
+        * django to 5.2.20
+        * maykin-common to 0.23.0
+        * opentelemetry-* to 1.46.2 / 0.67b2
+        * tornado to 6.6.2
+        * filelock to 4.6.2
+        * packaging to 26.4
+        * soupsieve to 4.1.5
+        * virtualenv to 21.19.0
+        * wcmatch to 13.0.1
+        * certifi to 2026.11.20
+        * bracex to 3.3
+
+
+    * Upgrade NPM dependencies to fix security warnings
 
 1.10.0 (22-10-2026)
 -------------------

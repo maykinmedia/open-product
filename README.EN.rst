@@ -6,7 +6,7 @@ Open Product
     :height: 100px
     :alt: Open Product
 
-:Version: 1.10.0
+:Version: 1.11.0
 :Source: https://github.com/maykinmedia/open-product
 :Keywords: ``products``
 
@@ -43,7 +43,10 @@ API version     Release date    API specification
 ==============  ==============  =============================
 latest          n/a             `ReDoc <https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/open-product/master/src/producten-openapi.yaml>`_,
                                 `Swagger <https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/open-product/master/src/producten-openapi.yaml>`_,
-                                (`diff <https://github.com/maykinmedia/open-product/compare/1.10.0..master>`_)
+                                (`diff <https://github.com/maykinmedia/open-product/compare/1.11.0..master>`_)
+1.9.0           2026-12-18      `ReDoc <https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/open-product/1.11.0/src/producten-openapi.yaml>`_,
+                                `Swagger <https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/open-product/1.11.0/src/producten-openapi.yaml>`_,
+                                (`diff <https://github.com/maykinmedia/open-product/compare/1.10.0..1.11.0>`_)
 1.8.0           2026-10-22      `ReDoc <https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/open-product/1.10.0/src/producten-openapi.yaml>`_,
                                 `Swagger <https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/open-product/1.10.0/src/producten-openapi.yaml>`_,
                                 (`diff <https://github.com/maykinmedia/open-product/compare/1.8.0..1.10.0>`_)
@@ -80,7 +83,10 @@ API version     Release date    API specification
 ==============  ==============  =============================
 latest          n/a             `ReDoc <https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/open-product/master/src/producttypen-openapi.yaml>`_,
                                 `Swagger <https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/open-product/master/src/producttypen-openapi.yaml>`_,
-                                (`diff <https://github.com/maykinmedia/open-product/compare/1.10.0..master>`_)
+                                (`diff <https://github.com/maykinmedia/open-product/compare/1.11.0..master>`_)
+1.9.0           2026-12-18      `ReDoc <https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/open-product/1.11.0/src/producttypen-openapi.yaml>`_,
+                                `Swagger <https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/open-product/1.11.0/src/producttypen-openapi.yaml>`_,
+                                (`diff <https://github.com/maykinmedia/open-product/compare/1.10.0..1.11.0>`_)
 1.8.0           2026-10-22      `ReDoc <https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/open-product/1.10.0/src/producttypen-openapi.yaml>`_,
                                 `Swagger <https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/open-product/1.10.0/src/producttypen-openapi.yaml>`_,
                                 (`diff <https://github.com/maykinmedia/open-product/compare/1.8.0..1.10.0>`_)
