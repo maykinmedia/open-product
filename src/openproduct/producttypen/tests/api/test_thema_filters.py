@@ -172,3 +172,48 @@ class TestThemaFilters(BaseApiTestCase):
             self.assertEqual(response.status_code, status.HTTP_200_OK)
             result_uuids = [result["uuid"] for result in response.data["results"]]
             self.assertEqual(result_uuids.count(str(thema1.uuid)), 1)
+
+    def test_ordering(self):
+        a = ThemaFactory.create(naam="a")
+        b = ThemaFactory.create(naam="b")
+        c = ThemaFactory.create(naam="c")
+
+        cases = (
+            ("default (-id)", {}, [c, b, a]),
+            ("naam", {"ordering": "naam"}, [a, b, c]),
+            ("-naam", {"ordering": "-naam"}, [c, b, a]),
+            ("id", {"ordering": "id"}, [a, b, c]),
+            ("-id", {"ordering": "-id"}, [c, b, a]),
+        )
+
+        for name, params, expected in cases:
+            with self.subTest(name):
+                response = self.client.get(self.path, params)
+
+                self.assertEqual(response.status_code, status.HTTP_200_OK)
+                self.assertEqual(
+                    [str(result["uuid"]) for result in response.data["results"]],
+                    [str(obj.uuid) for obj in expected],
+                )
+
+    def test_ordering_multiple_fields(self):
+        a1 = ThemaFactory.create(naam="a")
+        b = ThemaFactory.create(naam="b")
+        a2 = ThemaFactory.create(naam="a")
+
+        cases = (
+            ("naam,id", [a1, a2, b]),
+            ("naam,-id", [a2, a1, b]),
+            ("-naam,id", [b, a1, a2]),
+            ("-naam,-id", [b, a2, a1]),
+        )
+
+        for ordering, expected in cases:
+            with self.subTest(ordering):
+                response = self.client.get(self.path, {"ordering": ordering})
+
+                self.assertEqual(response.status_code, status.HTTP_200_OK)
+                self.assertEqual(
+                    [str(result["uuid"]) for result in response.data["results"]],
+                    [str(obj.uuid) for obj in expected],
+                )

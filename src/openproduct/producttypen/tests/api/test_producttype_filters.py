@@ -1271,3 +1271,26 @@ class TestProductTypeFilters(BaseApiTestCase):
 
             self.assertEqual(response.status_code, status.HTTP_200_OK)
             self.assertEqual(response.data["count"], 2)
+
+    def test_ordering(self):
+        a = ProductTypeFactory.create(code="a")
+        b = ProductTypeFactory.create(code="b")
+        c = ProductTypeFactory.create(code="c")
+
+        cases = (
+            ("default (-id)", {}, [c, b, a]),
+            ("code", {"ordering": "code"}, [a, b, c]),
+            ("-code", {"ordering": "-code"}, [c, b, a]),
+            ("id", {"ordering": "id"}, [a, b, c]),
+            ("-id", {"ordering": "-id"}, [c, b, a]),
+        )
+
+        for name, params, expected in cases:
+            with self.subTest(name):
+                response = self.client.get(self.path, params)
+
+                self.assertEqual(response.status_code, status.HTTP_200_OK)
+                self.assertEqual(
+                    [str(result["uuid"]) for result in response.data["results"]],
+                    [str(obj.uuid) for obj in expected],
+                )

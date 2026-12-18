@@ -643,6 +643,51 @@ class TestFacetTypeViewSet(BaseApiTestCase):
         self.assertFalse(FacetWaarde.objects.filter(pk=unused_waarde.pk).exists())
         self.assertEqual(list(producttype.facetwaarden.all()), [used_waarde])
 
+    def test_ordering(self):
+        a = FacetTypeFactory.create(naam="a")
+        b = FacetTypeFactory.create(naam="b")
+        c = FacetTypeFactory.create(naam="c")
+
+        cases = (
+            ("default (naam)", {}, [a, b, c]),
+            ("naam", {"ordering": "naam"}, [a, b, c]),
+            ("-naam", {"ordering": "-naam"}, [c, b, a]),
+            ("id", {"ordering": "id"}, [a, b, c]),
+            ("-id", {"ordering": "-id"}, [c, b, a]),
+        )
+
+        for name, params, expected in cases:
+            with self.subTest(name):
+                response = self.client.get(self.list_url, params)
+
+                self.assertEqual(response.status_code, status.HTTP_200_OK)
+                self.assertEqual(
+                    [str(result["uuid"]) for result in response.data["results"]],
+                    [str(obj.uuid) for obj in expected],
+                )
+
+    def test_ordering_multiple_fields(self):
+        a1 = FacetTypeFactory.create(naam="a")
+        b = FacetTypeFactory.create(naam="b")
+        a2 = FacetTypeFactory.create(naam="a")
+
+        cases = (
+            ("naam,id", [a1, a2, b]),
+            ("naam,-id", [a2, a1, b]),
+            ("-naam,id", [b, a1, a2]),
+            ("-naam,-id", [b, a2, a1]),
+        )
+
+        for ordering, expected in cases:
+            with self.subTest(ordering):
+                response = self.client.get(self.list_url, {"ordering": ordering})
+
+                self.assertEqual(response.status_code, status.HTTP_200_OK)
+                self.assertEqual(
+                    [str(result["uuid"]) for result in response.data["results"]],
+                    [str(obj.uuid) for obj in expected],
+                )
+
 
 class TestProductTypeFacettenViewSet(BaseApiTestCase):
     is_superuser = True
