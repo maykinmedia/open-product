@@ -27,7 +27,9 @@ class Prijs(BaseModel):
     actief_vanaf = models.DateField(
         verbose_name=_("start datum"),
         validators=[MinValueValidator(datetime.date.today)],
-        help_text=_("De datum vanaf wanneer de prijs actief is."),
+        help_text=_(
+            "De datum vanaf wanneer de prijs actief is. Deze datum moet vandaag of later zijn."
+        ),
     )
 
     class Meta:

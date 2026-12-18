@@ -51,7 +51,7 @@ info:
     Aan een content element kunnen labels worden gelinkt om aan te geven wat het element bevat.
 
     ### Prijs
-    Voor producttypen kunnen prijzen worden toegevoegd die op een bepaalde datum ingaan. Een prijs kan één of meerdere opties of één of meerdere regels hebben.
+    Voor producttypen kunnen prijzen worden toegevoegd die op een bepaalde datum (vandaag of in de toekomst) ingaan. Een prijs moet óf één of meerdere opties óf één of meerdere regels hebben, nooit beide.
     Opties zijn bedoeld voor producten met bijvoorbeeld alleen een normale & spoed prijs. Prijs regels is bedoeld voor complexere logica en is een link naar een DMN tabel in een externe applicatie.
 
     ### Facettype & Facetwaarde
@@ -4938,19 +4938,22 @@ paths:
         schema:
           type: string
           format: date
-        description: De datum vanaf wanneer de prijs actief is.
+        description: De datum vanaf wanneer de prijs actief is. Deze datum moet vandaag
+          of later zijn.
       - in: query
         name: actief_vanaf__gte
         schema:
           type: string
           format: date
-        description: De datum vanaf wanneer de prijs actief is.
+        description: De datum vanaf wanneer de prijs actief is. Deze datum moet vandaag
+          of later zijn.
       - in: query
         name: actief_vanaf__lte
         schema:
           type: string
           format: date
-        description: De datum vanaf wanneer de prijs actief is.
+        description: De datum vanaf wanneer de prijs actief is. Deze datum moet vandaag
+          of later zijn.
       - name: page
         required: false
         in: query
@@ -9891,15 +9894,20 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/PrijsOptie'
+          description: De opties van de prijs. Een prijs moet óf `prijsopties` óf
+            `prijsregels` hebben, nooit beide.
         prijsregels:
           type: array
           items:
             $ref: '#/components/schemas/PrijsRegel'
+          description: De regels van de prijs. Een prijs moet óf `prijsregels` óf
+            `prijsopties` hebben, nooit beide.
         actief_vanaf:
           type: string
           format: date
           title: Start datum
-          description: De datum vanaf wanneer de prijs actief is.
+          description: De datum vanaf wanneer de prijs actief is. Deze datum moet
+            vandaag of later zijn.
       required:
       - actief_vanaf
       - uuid
@@ -9910,15 +9918,20 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/PrijsOptieRequest'
+          description: De opties van de prijs. Een prijs moet óf `prijsopties` óf
+            `prijsregels` hebben, nooit beide.
         prijsregels:
           type: array
           items:
             $ref: '#/components/schemas/PrijsRegelRequest'
+          description: De regels van de prijs. Een prijs moet óf `prijsregels` óf
+            `prijsopties` hebben, nooit beide.
         actief_vanaf:
           type: string
           format: date
           title: Start datum
-          description: De datum vanaf wanneer de prijs actief is.
+          description: De datum vanaf wanneer de prijs actief is. Deze datum moet
+            vandaag of later zijn.
       required:
       - actief_vanaf
     NestedProces:
@@ -10914,15 +10927,20 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/PrijsOptieRequest'
+          description: De opties van de prijs. Een prijs moet óf `prijsopties` óf
+            `prijsregels` hebben, nooit beide.
         prijsregels:
           type: array
           items:
             $ref: '#/components/schemas/PrijsRegelRequest'
+          description: De regels van de prijs. Een prijs moet óf `prijsregels` óf
+            `prijsopties` hebben, nooit beide.
         actief_vanaf:
           type: string
           format: date
           title: Start datum
-          description: De datum vanaf wanneer de prijs actief is.
+          description: De datum vanaf wanneer de prijs actief is. Deze datum moet
+            vandaag of later zijn.
     PatchedProductTypeRequest:
       type: object
       description: Serializer that saves :class:`TranslatedFieldsField` automatically.
@@ -11111,15 +11129,20 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/PrijsOptie'
+          description: De opties van de prijs. Een prijs moet óf `prijsopties` óf
+            `prijsregels` hebben, nooit beide.
         prijsregels:
           type: array
           items:
             $ref: '#/components/schemas/PrijsRegel'
+          description: De regels van de prijs. Een prijs moet óf `prijsregels` óf
+            `prijsopties` hebben, nooit beide.
         actief_vanaf:
           type: string
           format: date
           title: Start datum
-          description: De datum vanaf wanneer de prijs actief is.
+          description: De datum vanaf wanneer de prijs actief is. Deze datum moet
+            vandaag of later zijn.
       required:
       - actief_vanaf
       - producttype_uuid
@@ -11244,15 +11267,20 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/PrijsOptieRequest'
+          description: De opties van de prijs. Een prijs moet óf `prijsopties` óf
+            `prijsregels` hebben, nooit beide.
         prijsregels:
           type: array
           items:
             $ref: '#/components/schemas/PrijsRegelRequest'
+          description: De regels van de prijs. Een prijs moet óf `prijsregels` óf
+            `prijsopties` hebben, nooit beide.
         actief_vanaf:
           type: string
           format: date
           title: Start datum
-          description: De datum vanaf wanneer de prijs actief is.
+          description: De datum vanaf wanneer de prijs actief is. Deze datum moet
+            vandaag of later zijn.
       required:
       - actief_vanaf
       - producttype_uuid
@@ -11905,8 +11933,8 @@ tags:
     ## Opvragen en bewerken van PRIJZEN.
 
     ### Opmerkingen
-    - Een prijs kan één of meerdere opties of één of meerdere regels hebben.
-    - Via `actief_vanaf` kunnen prijswijzigingen van te voren worden aangemaakt.
+    - Een prijs heeft óf één of meerdere opties (`prijsopties`) óf één of meerdere regels (`prijsregels`), nooit beide.
+    - Via `actief_vanaf` kunnen prijswijzigingen van te voren worden aangemaakt. `actief_vanaf` moet vandaag of later zijn.
     - Een prijs optie bestaat uit een bedrag en een beschrijving en is bedoeld voor simple opties zoals een normale en een spoed prijs.
     - Een prijs regel is voor complexere logica en is een link naar een DMN tabel in een externe applicatie.
     - Via de Open Product beheeromgeving kunnen de urls van verschillende DMN applicaties worden toegevoegd als een DMNCONFIG object.
