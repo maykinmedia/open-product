@@ -10,6 +10,7 @@ django-parler
 django-parler-rest
 django-reversion
 django-reversion-compare
+django-tree-queries[admin]
 
 django-celery-beat
 flower
