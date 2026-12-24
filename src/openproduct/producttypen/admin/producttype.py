@@ -147,6 +147,7 @@ class ProductTypeAdmin(
         "publicatie_start_datum",
         "publicatie_eind_datum",
         "samenvatting",
+        "pm_samenvatting",
         "themas",
         "verbruiksobject_schema",
         "dataobject_schema",

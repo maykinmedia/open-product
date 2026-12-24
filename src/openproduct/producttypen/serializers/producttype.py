@@ -17,7 +17,7 @@ from openproduct.locaties.models import Locatie
 from openproduct.locaties.serializers import LocatieSerializer
 
 from ...utils.drf_validators import DuplicateIdValidator, NestedObjectsValidator
-from ...utils.fields import UUIDRelatedField
+from ...utils.fields import MarkdownProsemirrorField, UUIDRelatedField
 from ...utils.serializers import (
     set_nested_serializer,
     validate_key_value_model_keys,
@@ -426,6 +426,14 @@ class ProductTypeSerializer(TranslatableModelSerializer):
         required=True,
         help_text=get_help_text("producttypen.ProductTypeTranslation", "samenvatting"),
     )
+    pm_samenvatting = MarkdownProsemirrorField(
+        required=False,
+        allow_blank=True,
+        allow_null=True,
+        help_text=get_help_text(
+            "producttypen.ProductTypeTranslation", "pm_samenvatting"
+        ),
+    )
 
     taal = serializers.SerializerMethodField(
         read_only=True, help_text=_("De huidige taal van het producttype.")
@@ -532,6 +540,7 @@ class ProductTypeSerializer(TranslatableModelSerializer):
             "bestanden",
             "naam",
             "samenvatting",
+            "pm_samenvatting",
             "taal",
             "externe_codes",
             "parameters",
@@ -797,6 +806,14 @@ class ProductTypeTranslationSerializer(serializers.ModelSerializer):
         required=True,
         help_text=get_help_text("producttypen.ProductTypeTranslation", "samenvatting"),
     )
+    pm_samenvatting = MarkdownProsemirrorField(
+        required=False,
+        allow_blank=True,
+        allow_null=True,
+        help_text=get_help_text(
+            "producttypen.ProductTypeTranslation", "pm_samenvatting"
+        ),
+    )
 
     class Meta:
         model = ProductType
@@ -804,4 +821,5 @@ class ProductTypeTranslationSerializer(serializers.ModelSerializer):
             "uuid",
             "naam",
             "samenvatting",
+            "pm_samenvatting",
         )

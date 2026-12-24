@@ -11,6 +11,10 @@ from django.db.models import ForeignKey, ManyToManyRel, ManyToOneRel, OneToOneFi
 from django.http import HttpResponse
 from django.utils.translation import gettext_lazy as _
 
+from django_prosemirror.fields import ProsemirrorModelField
+
+from openproduct.utils.fields import prosemirror_to_markdown
+
 
 class Command(BaseCommand):
     help = "Export productype(s)"
@@ -218,6 +222,8 @@ class Command(BaseCommand):
                         value = value.isoformat()
                     case models.DecimalField():
                         value = str(value)
+                    case ProsemirrorModelField():
+                        value = prosemirror_to_markdown(getattr(instance, field.name))
                     case _:
                         pass
             instance_data[field_name] = value

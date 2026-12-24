@@ -26,6 +26,8 @@ attrs==24.2.0
     #   glom
     #   jsonschema
     #   referencing
+beautifulsoup4==4.15.0
+    # via markdownify
 billiard==4.2.1
     # via celery
 bleach==6.4.0
@@ -74,6 +76,8 @@ cryptography==50.0.0
     #   mozilla-django-oidc
     #   pyopenssl
     #   webauthn
+cssselect==1.6.0
+    # via prosemirror
 diff-match-patch==20241021
     # via django-reversion-compare
 django==5.2.20
@@ -119,6 +123,7 @@ django==5.2.20
     #   drf-spectacular-sidecar
     #   maykin-2fa
     #   maykin-common
+    #   maykin-django-prosemirror
     #   mozilla-django-oidc
     #   mozilla-django-oidc-db
     #   notifications-api-common
@@ -297,8 +302,14 @@ kombu==5.6.2
     # via celery
 lark==1.3.1
     # via rfc3987-syntax
+lxml==6.2.1
+    # via prosemirror
 markdown-it-py==3.0.0
-    # via rich
+    # via
+    #   -r requirements/base.in
+    #   rich
+markdownify==1.2.4
+    # via -r requirements/base.in
 maykin-2fa==3.0.0
     # via
     #   maykin-common
@@ -307,6 +318,8 @@ maykin-common==0.23.0
     # via
     #   -r requirements/base.in
     #   open-api-framework
+maykin-django-prosemirror==0.13.0
+    # via -r requirements/base.in
 mdurl==0.1.2
     # via markdown-it-py
 mozilla-django-oidc==5.0.2
@@ -416,6 +429,8 @@ prometheus-client==0.21.0
     # via flower
 prompt-toolkit==3.0.48
     # via click-repl
+prosemirror==0.6.1
+    # via maykin-django-prosemirror
 protobuf==6.33.5
     # via
     #   googleapis-common-protos
@@ -522,6 +537,8 @@ six==1.16.0
     #   orderedmultidict
     #   python-dateutil
     #   rfc3339-validator
+soupsieve==4.1.6
+    # via beautifulsoup4
 sqlparse==0.6.0
     # via django
 structlog==25.4.0
@@ -537,6 +554,7 @@ typer==0.29.3
     # via maykin-common
 typing-extensions==4.12.2
     # via
+    #   beautifulsoup4
     #   django-log-outgoing-requests
     #   grpcio
     #   mozilla-django-oidc-db
@@ -545,6 +563,7 @@ typing-extensions==4.12.2
     #   opentelemetry-exporter-otlp-proto-http
     #   opentelemetry-sdk
     #   opentelemetry-semantic-conventions
+    #   prosemirror
     #   psycopg
     #   pydantic
     #   pydantic-core

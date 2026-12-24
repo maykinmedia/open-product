@@ -51,8 +51,12 @@ attrs==24.2.0
     #   referencing
 babel==2.16.0
     # via sphinx
-beautifulsoup4==4.12.3
-    # via webtest
+beautifulsoup4==4.15.0
+    # via
+    #   -c requirements/base.txt
+    #   -r requirements/base.txt
+    #   markdownify
+    #   webtest
 billiard==4.2.1
     # via
     #   -c requirements/base.txt
@@ -141,8 +145,12 @@ cryptography==50.0.0
     #   mozilla-django-oidc
     #   pyopenssl
     #   webauthn
-cssselect==1.2.0
-    # via pyquery
+cssselect==1.6.0
+    # via
+    #   -c requirements/base.txt
+    #   -r requirements/base.txt
+    #   prosemirror
+    #   pyquery
 diff-match-patch==20241021
     # via
     #   -c requirements/base.txt
@@ -193,6 +201,7 @@ django==5.2.20
     #   drf-spectacular-sidecar
     #   maykin-2fa
     #   maykin-common
+    #   maykin-django-prosemirror
     #   mozilla-django-oidc
     #   mozilla-django-oidc-db
     #   notifications-api-common
@@ -534,13 +543,21 @@ lark==1.3.1
     #   -c requirements/base.txt
     #   -r requirements/base.txt
     #   rfc3987-syntax
-lxml==6.1.1
-    # via pyquery
+lxml==6.2.1
+    # via
+    #   -c requirements/base.txt
+    #   -r requirements/base.txt
+    #   prosemirror
+    #   pyquery
 markdown-it-py==3.0.0
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
     #   rich
+markdownify==1.2.4
+    # via
+    #   -c requirements/base.txt
+    #   -r requirements/base.txt
 markupsafe==3.0.2
     # via jinja2
 maykin-2fa==3.0.0
@@ -553,6 +570,10 @@ maykin-common==0.23.0
     #   -c requirements/base.txt
     #   -r requirements/base.txt
     #   open-api-framework
+maykin-django-prosemirror==0.13.0
+    # via
+    #   -c requirements/base.txt
+    #   -r requirements/base.txt
 mdurl==0.1.2
     # via
     #   -c requirements/base.txt
@@ -734,6 +755,11 @@ prompt-toolkit==3.0.48
     #   -c requirements/base.txt
     #   -r requirements/base.txt
     #   click-repl
+prosemirror==0.6.1
+    # via
+    #   -c requirements/base.txt
+    #   -r requirements/base.txt
+    #   maykin-django-prosemirror
 protobuf==6.33.5
     # via
     #   -c requirements/base.txt
@@ -943,8 +969,11 @@ six==1.16.0
     #   rfc3339-validator
 snowballstemmer==2.2.0
     # via sphinx
-soupsieve==4.1.5
-    # via beautifulsoup4
+soupsieve==4.1.6
+    # via
+    #   -c requirements/base.txt
+    #   -r requirements/base.txt
+    #   beautifulsoup4
 sphinx==9.1.0
     # via
     #   -r requirements/test-tools.in
@@ -1007,6 +1036,7 @@ typing-extensions==4.12.2
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
+    #   beautifulsoup4
     #   django-log-outgoing-requests
     #   faker
     #   grpcio
@@ -1016,6 +1046,7 @@ typing-extensions==4.12.2
     #   opentelemetry-exporter-otlp-proto-http
     #   opentelemetry-sdk
     #   opentelemetry-semantic-conventions
+    #   prosemirror
     #   psycopg
     #   pydantic
     #   pydantic-core

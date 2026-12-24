@@ -3,6 +3,7 @@ import os
 from django.utils.translation import gettext_lazy as _
 
 from celery.schedules import crontab
+from django_prosemirror.schema import MarkType, NodeType
 from maykin_common.health_checks import default_health_check_apps
 
 os.environ["_USE_STRUCTLOG"] = "True"
@@ -31,6 +32,7 @@ INSTALLED_APPS += [
     "rest_framework.authtoken",
     "timeline_logger",
     "parler",
+    "django_prosemirror",
     "django_celery_beat",
     "reversion",
     "reversion_compare",
@@ -295,6 +297,33 @@ SPECTACULAR_SETTINGS = {  # TODO: may need to be expanded.
     "GET_LIB_DOC_EXCLUDES": "openproduct.utils.spectacular.get_lib_doc_excludes",
 }
 
+## PROSEMIRROR
+
+EDITOR = {
+    "allowed_node_types": [
+        NodeType.PARAGRAPH,
+        NodeType.BLOCKQUOTE,
+        NodeType.HEADING,
+        NodeType.HARD_BREAK,
+        NodeType.CODE_BLOCK,
+        NodeType.BULLET_LIST,
+        NodeType.ORDERED_LIST,
+        NodeType.LIST_ITEM,
+        NodeType.TABLE,
+        NodeType.TABLE_ROW,
+        NodeType.TABLE_CELL,
+        NodeType.TABLE_HEADER,
+    ],
+    "allowed_mark_types": [
+        MarkType.STRONG,
+        MarkType.ITALIC,
+        MarkType.LINK,
+        MarkType.CODE,
+        MarkType.UNDERLINE,
+        MarkType.STRIKETHROUGH,
+    ],
+}
+
 # Subpath (optional)
 # This environment variable can be configured during deployment.
 SUBPATH = config("SUBPATH", default=None)
@@ -322,6 +351,10 @@ PARLER_LANGUAGES = {
         "hide_untranslated": False,
     },
 }
+
+# Parler pickles translated field values into the cache, but the documents returned by
+# ProsemirrorModelField hold a schema with local functions and can't be pickled.
+PARLER_ENABLE_CACHING = False
 
 FORCE_TRANSLATION_STRINGS = [
     _("A page number within the paginated result set."),

@@ -1,13 +1,15 @@
+from django.conf import settings
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 import reversion
+from django_prosemirror.fields import ProsemirrorModelField
 from ordered_model.models import OrderedModel, OrderedModelManager, OrderedModelQuerySet
 from parler.fields import TranslatedField, TranslationsForeignKey
 from parler.managers import TranslatableQuerySet
 from parler.models import TranslatableModel, TranslatedFieldsModel
 
-from openproduct.utils.models import BaseModel
+from openproduct.utils.models import BaseModel, ProsemirrorTranslationMixin
 
 from .validators import validate_exactly_one_producttype_or_thema
 
@@ -98,7 +100,7 @@ class ContentElement(TranslatableModel, OrderedModel, BaseModel):
 
 
 @reversion.register()
-class ContentElementTranslation(TranslatedFieldsModel):
+class ContentElementTranslation(ProsemirrorTranslationMixin, TranslatedFieldsModel):
     master = TranslationsForeignKey(
         ContentElement,
         related_name="translations",
@@ -109,10 +111,27 @@ class ContentElementTranslation(TranslatedFieldsModel):
         _("content"),
         help_text=_("De content van dit content element"),
     )
+
+    pm_content = ProsemirrorModelField(
+        **settings.EDITOR,
+        verbose_name=_("content"),
+        null=True,
+        blank=True,
+        help_text=_("De content van dit content element"),
+    )
+
     aanvullende_informatie = models.TextField(
         _("aanvullende informatie"),
         help_text=_("De aanvullende informatie van dit content element"),
         blank=True,
+    )
+
+    pm_aanvullende_informatie = ProsemirrorModelField(
+        **settings.EDITOR,
+        verbose_name=_("aanvullende informatie"),
+        null=True,
+        blank=True,
+        help_text=_("De aanvullende informatie van dit content element"),
     )
 
     class Meta:

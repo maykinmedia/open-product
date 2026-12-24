@@ -1,17 +1,19 @@
 from datetime import date
 
+from django.conf import settings
 from django.contrib.postgres.fields import ArrayField
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 import reversion
+from django_prosemirror.fields import ProsemirrorModelField
 from parler.fields import TranslatedField, TranslationsForeignKey
 from parler.models import TranslatableModel, TranslatedFieldsModel
 
 from openproduct.locaties.models import Contact, Locatie, Organisatie
 from openproduct.urn.models import UrnField
 from openproduct.utils.fields import ChoiceArrayField
-from openproduct.utils.models import BasePublishableModel
+from openproduct.utils.models import BasePublishableModel, ProsemirrorTranslationMixin
 
 from .enums import DoelgroepChoices, ProductStateChoices
 from .facets import FacetWaarde, ProductTypeFacet
@@ -175,6 +177,14 @@ class ProductType(BasePublishableModel, TranslatableModel):
         help_text=_("Interne opmerkingen over het producttype."),
     )
 
+    pm_interne_opmerkingen = ProsemirrorModelField(
+        **settings.EDITOR,
+        verbose_name=_("interne opmerkingen"),
+        null=True,
+        blank=True,
+        help_text=_("Interne opmerkingen over het producttype."),
+    )
+
     publicatie_start_datum = models.DateField(
         verbose_name=_("publicatie startdatum"),
         help_text=_("De datum waarop het producttype gepubliceerd is"),
@@ -191,6 +201,7 @@ class ProductType(BasePublishableModel, TranslatableModel):
 
     naam = TranslatedField()
     samenvatting = TranslatedField()
+    pm_samenvatting = TranslatedField()
 
     class Meta:
         verbose_name = _("Producttype")
@@ -224,7 +235,7 @@ class ProductType(BasePublishableModel, TranslatableModel):
 
 
 @reversion.register()
-class ProductTypeTranslation(TranslatedFieldsModel):
+class ProductTypeTranslation(ProsemirrorTranslationMixin, TranslatedFieldsModel):
     master = TranslationsForeignKey(
         ProductType,
         related_name="translations",
@@ -240,6 +251,14 @@ class ProductTypeTranslation(TranslatedFieldsModel):
     samenvatting = models.TextField(
         verbose_name=_("samenvatting"),
         default="",
+        help_text=_("Korte samenvatting van het producttype."),
+    )
+
+    pm_samenvatting = ProsemirrorModelField(
+        **settings.EDITOR,
+        verbose_name=_("samenvatting"),
+        null=True,
+        blank=True,
         help_text=_("Korte samenvatting van het producttype."),
     )
 

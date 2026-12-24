@@ -1,7 +1,9 @@
+from django.conf import settings
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 import reversion
+from django_prosemirror.fields import ProsemirrorModelField
 
 from openproduct.producttypen.models.validators import (
     check_for_circular_reference,
@@ -30,6 +32,14 @@ class Thema(BasePublishableModel):
         verbose_name=_("beschrijving"),
         blank=True,
         default="",
+        help_text=_("Beschrijving van het thema, ondersteund markdown format."),
+    )
+
+    pm_beschrijving = ProsemirrorModelField(
+        **settings.EDITOR,
+        verbose_name=_("beschrijving"),
+        null=True,
+        blank=True,
         help_text=_("Beschrijving van het thema, ondersteund markdown format."),
     )
 

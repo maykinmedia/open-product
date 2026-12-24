@@ -18,3 +18,7 @@ django-timeline-logger
 jsonschema[format-nongpl]
 
 maykin-common[axes,cli,health-checks,mfa,otel,structlog]
+
+maykin-django-prosemirror
+markdown-it-py
+markdownify
